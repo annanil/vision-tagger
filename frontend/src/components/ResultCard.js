@@ -1,0 +1,41 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+function ResultCard({ result }) {
+  const [imageUrl, setImageUrl] = useState(null);
+
+  useEffect(() => {
+    const key = result.image.storagePath;
+    axios.get(`http://localhost:8080/api/images/presign?key=${encodeURIComponent(key)}`)
+    .then(response => setImageUrl(response.data))
+    .catch(err => console.error("Failed to get presigned URL:", err));
+  }, [result.image.storagePath]);
+
+  const rawKey = result.image.storagePath.split('/').pop();
+  const filename = rawKey.substring(rawKey.indexOf('_') + 1);
+
+  return (
+      <div style={{ border: '1px solid #eee', padding: '15px', marginBottom: '10px' }}>
+        {imageUrl && (
+            <img
+              src={imageUrl}
+              alt={filename}
+              style={{ width: '100%', maxHeight: '250px', objectFit: 'cover', borderRadius: '4px', marginBottom: '10px' }}
+            />
+        )}
+        <h3 style={{ margin: '0 0 5px 0' }}>{filename}</h3>
+        <p style={{ color: '#888', fontsize: '12px', margin: '0 0 10px 0' }}>
+          {result.detectedAt}
+        </p>
+        <ul style={{ margion: 0, paddingLeft: '20px' }}>
+          {result.labels.map((label,index) => (
+              <li key={index}>
+                {label.name} - {label.confidence.toFixed(1)}%
+              </li>
+          ))}
+        </ul>
+      </div>
+  );
+}
+
+export default ResultCard;
