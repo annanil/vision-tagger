@@ -4,6 +4,7 @@ import com.cs5004.visiontagger.model.DetectionResult;
 import java.util.*;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
@@ -15,10 +16,12 @@ import software.amazon.awssdk.services.dynamodb.model.QueryRequest;
 public class DynamoDbService {
 
   private final DynamoDbClient dynamoDbClient;
-  private static final String TABLE_NAME = "visiontagger-results";
+  private final String tableName;
 
-  public DynamoDbService(DynamoDbClient dynamoDbClient) {
+  public DynamoDbService(DynamoDbClient dynamoDbClient,
+      @Value("${aws.dynamodb.table}") String tableName) {
     this.dynamoDbClient = dynamoDbClient;
+    this.tableName = tableName;
   }
 
   public void save(DetectionResult result) {
@@ -43,7 +46,7 @@ public class DynamoDbService {
     item.put("labels", AttributeValue.fromL(labelList));
 
     dynamoDbClient.putItem(PutItemRequest.builder()
-        .tableName(TABLE_NAME)
+        .tableName(tableName)
         .item(item)
         .build());
 
@@ -52,7 +55,7 @@ public class DynamoDbService {
 
   public List<Map<String, AttributeValue>> getResultsByUser(String userId) {
     QueryRequest request = QueryRequest.builder()
-        .tableName(TABLE_NAME)
+        .tableName(tableName)
         .keyConditionExpression("userId = :uid")
         .expressionAttributeValues(Map.of(
             ":uid", AttributeValue.fromS(userId)
