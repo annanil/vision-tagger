@@ -33,7 +33,17 @@ function ImageUpload({userId, onUploadSuccess}) {
       setDescription('');
       e.target.reset();
     } catch (err) {
-      setError('Upload failed. Is the backend running?');
+      if (!err.response) {
+        setError('Cannot reach the server. Is the backend running on port 8080?');
+      } else if (err.response.status === 413) {
+        setError('Image is too large. Please choose a smaller file.');
+      } else if (err.response.status === 422) {
+        setError('Unsupported format. Please upload a JPEG or PNG.');
+      } else if (err.response.status === 500) {
+        setError('Analysis failed on the server. Check the backend logs.');
+      } else {
+        setError(`Upload failed (${err.response.status}). Please try again.`);
+      }
     } finally {
       setLoading(false);
     }
