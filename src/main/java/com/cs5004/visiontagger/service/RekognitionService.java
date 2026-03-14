@@ -7,7 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import software.amazon.awssdk.services.rekognition.RekognitionClient;
 import software.amazon.awssdk.services.rekognition.model.*;
 
@@ -43,7 +45,24 @@ public class RekognitionService implements ImageAnalyzerService{
         .minConfidence(70f)
         .build();
 
-    DetectLabelsResponse response = rekognitionClient.detectLabels(request);
+    DetectLabelsResponse response;
+    try {
+      response = rekognitionClient.detectLabels(request);
+    } catch (InvalidImageFormatException e) {
+      throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
+          "Unsupported image format. Please upload a JPEG or PNG.");
+    } catch (ImageTooLargeException e) {
+      throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE,
+          "Image is too large for analysis.");
+    } catch (InvalidS3ObjectException e) {
+      log.error("Rekognition could not access S3 object: {}", image.getStoragePath());
+      throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+          "Could not access uploaded image for analysis.");
+    } catch (RekognitionException e) {
+      log.error("Rekognition error: {}", e.awsErrorDetails().errorMessage());
+      throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+          "Image analysis failed.");
+    }
     log.info("Rekognition returned {} labels", response.labels().size());
 
     List<Label> labels = new ArrayList<>();
