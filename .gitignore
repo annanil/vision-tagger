@@ -56,3 +56,6 @@ out/
 .DS_Store
 *.jpg
 *.pdf
+
+infra/node_modules
+infra/cdk.out
