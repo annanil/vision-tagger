@@ -17,6 +17,7 @@ export class VisionTaggerStack extends cdk.Stack {
 
     // DynamoDB Table
     const table = new dynamodb.TableV2(this, 'VisionTaggerTable', {
+      tableName: 'visiontagger-results',
       partitionKey: { name: "userId", type: dynamodb.AttributeType.STRING},
       sortKey: { name: "imageId", type: dynamodb.AttributeType.STRING },
       billing: dynamodb.Billing.onDemand(),
