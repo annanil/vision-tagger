@@ -13,14 +13,12 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 @Configuration
 public class AwsConfig {
 
-  @Value("${aws.region}")
-  private String region;
-
   @Bean
-  public S3Client s3Client() {
+  public S3Client s3Client(@Value("${aws.region}") String region) {
     return S3Client.builder()
         .region(Region.of(region))
         .credentialsProvider(DefaultCredentialsProvider.create())
+        .crossRegionAccessEnabled(true)  // follow S3 307 redirects (new bucket DNS propagation)
         .build();
   }
 
