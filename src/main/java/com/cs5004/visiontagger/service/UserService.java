@@ -1,88 +1,38 @@
 package com.cs5004.visiontagger.service;
 
-import com.cs5004.visiontagger.model.User;
+import com.cs5004.visiontagger.model.UserAccount;
+import com.cs5004.visiontagger.repository.UserRepository;
 import java.util.Optional;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
-/**
- * Service for managing user creation and validation.
- */
+@Service
 public class UserService {
-  private final UserRepository userRepository;
 
-  /**
-   * Constructs a UserService with the specified repository.
-   *
-   * @param userRepository the repository for user persistence
-   */
-  public UserService(UserRepository userRepository) {
-    this.userRepository = userRepository;
-  }
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-  /**
-   * Creates a guest user without email validation. Guest users can have duplicate usernames.
-   *
-   * @param username the username for the guest user
-   * @return a new guest User object
-   */
-  public User createGuestUser(String username) {
-    if (username == null || username.trim().isEmpty()) {
-      throw new IllegalArgumentException("Username cannot be null or empty");
-    }
-    return User.guestUser(username.trim());
-  }
-
-  /**
-   * Creates a registered user with email validation. Registered users must have unique usernames.
-   *
-   * @param username the username for the registered user
-   * @param email    the email address for the registered user
-   * @return a new registered User object
-   * @throws IllegalArgumentException if username is null/empty, email is null/empty,
-   *                                  or username already exists for a registered user
-   */
-  public User createRegisteredUser(String username, String email) {
-    if (username == null || username.trim().isEmpty()) {
-      throw new IllegalArgumentException("Username cannot be null or empty");
-    }
-    if (email == null || email.trim().isEmpty()) {
-      throw new IllegalArgumentException("Email cannot be null or empty for registered users");
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    String trimmedUsername = username.trim();
-    
-    // Check for duplicate username (only for registered users)
-    if (!isUsernameAvailable(trimmedUsername)) {
-      throw new IllegalArgumentException("Username already exists: " + trimmedUsername);
+    public UserAccount register(String username, String email, String password) {
+        if (userRepository.existsByUsername(username)) {
+            throw new IllegalArgumentException("Username already taken: " + username);
+        }
+        if (email != null && userRepository.existsByEmail(email)) {
+            throw new IllegalArgumentException("Email already registered: " + email);
+        }
+        UserAccount user = new UserAccount(username, email, passwordEncoder.encode(password), UserAccount.Type.REGISTERED);
+        return userRepository.save(user);
     }
 
-    User user = User.registeredUser(trimmedUsername, email.trim());
-    return userRepository.save(user);
-  }
-
-  /**
-   * Checks if a username is available for registration.
-   *
-   * @param username the username to check
-   * @return true if the username is available, false otherwise
-   */
-  public boolean isUsernameAvailable(String username) {
-    if (username == null || username.trim().isEmpty()) {
-      return false;
+    public Optional<UserAccount> findByUsername(String username) {
+        return userRepository.findByUsername(username);
     }
-    return !userRepository.existsByUsername(username.trim());
-  }
 
-  /**
-   * Finds a user by username.
-   *
-   * @param username the username to search for
-   * @return an Optional containing the user if found, empty otherwise
-   */
-  public Optional<User> findByUsername(String username) {
-    if (username == null || username.trim().isEmpty()) {
-      return Optional.empty();
+    public boolean isUsernameAvailable(String username) {
+        return !userRepository.existsByUsername(username);
     }
-    return userRepository.findByUsername(username.trim());
-  }
 }
-
