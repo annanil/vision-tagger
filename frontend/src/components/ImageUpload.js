@@ -1,7 +1,7 @@
 import {useState} from "react";
 import axios from "axios";
 
-const API = 'http://localhost:8080/api';
+const API = '/api';
 
 function ImageUpload({userId, onUploadSuccess}) {
   const [selectedFile, setSelectedFile] = useState(null);
