@@ -53,6 +53,10 @@ out/
 ### VS Code ###
 .vscode/
 
+### Personal prep — not for public repo ###
+STUDY_NOTES.md
+INTERVIEW_CHEAT_SHEET.md
+
 .DS_Store
 *.jpg
 *.pdf

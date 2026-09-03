@@ -8,6 +8,7 @@ import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -25,22 +26,24 @@ public class ImageController {
 
     @PostMapping("/upload")
     public ResponseEntity<?> uploadImage(@RequestParam MultipartFile file,
-                                         @RequestParam String userId,
-                                         @RequestParam(required = false) String description)
-            throws IOException {
+                                         @RequestParam(required = false) String description,
+                                         Authentication auth) throws IOException {
+        String userId = (String) auth.getPrincipal();
         DetectionResult result = imageService.uploadAndAnalyze(file, userId, description);
         log.info("Processed upload: {} for user: {}", file.getOriginalFilename(), userId);
         return ResponseEntity.ok(result);
     }
 
-    @GetMapping("/user/{userId}")
-    public ResponseEntity<?> getUserHistory(@PathVariable String userId) {
+    @GetMapping("/history")
+    public ResponseEntity<?> getUserHistory(Authentication auth) {
+        String userId = (String) auth.getPrincipal();
         List<Map<String, Object>> result = imageService.getUserHistory(userId);
         return ResponseEntity.ok(result);
     }
 
     @GetMapping("/search")
-    public ResponseEntity<?> search(@RequestParam String userId, @RequestParam String q) {
+    public ResponseEntity<?> search(@RequestParam String q, Authentication auth) {
+        String userId = (String) auth.getPrincipal();
         List<Map<String, Object>> result = imageService.searchImages(userId, q);
         return ResponseEntity.ok(result);
     }

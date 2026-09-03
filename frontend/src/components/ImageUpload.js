@@ -3,7 +3,7 @@ import axios from "axios";
 
 const API = '/api';
 
-function ImageUpload({userId, onUploadSuccess}) {
+function ImageUpload({onUploadSuccess}) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
@@ -21,7 +21,6 @@ function ImageUpload({userId, onUploadSuccess}) {
 
     const formData = new FormData();
     formData.append('file', selectedFile);
-    formData.append('userId', userId);
     formData.append('description', description);
 
     try {
