@@ -56,6 +56,7 @@ out/
 ### Personal prep — not for public repo ###
 STUDY_NOTES.md
 INTERVIEW_CHEAT_SHEET.md
+MANUAL.md
 
 .DS_Store
 *.jpg

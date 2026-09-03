@@ -8,12 +8,10 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import software.amazon.awssdk.services.rekognition.RekognitionClient;
 import software.amazon.awssdk.services.rekognition.model.*;
 
-@Service
 @Slf4j
 public class RekognitionService implements ImageAnalyzerService{
   private final RekognitionClient rekognitionClient;
