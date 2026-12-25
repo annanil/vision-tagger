@@ -1,6 +1,7 @@
 package com.cs5004.visiontagger.model;
 
 import jakarta.persistence.*;
+import java.util.Map;
 
 @Entity
 @Table(name = "labels")
@@ -13,8 +14,8 @@ public class LabelRecord {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
-    private double confidence;
+    @Column(nullable = true)
+    private Double confidence;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "image_id", nullable = false)
@@ -22,14 +23,21 @@ public class LabelRecord {
 
     protected LabelRecord() {}
 
-    public LabelRecord(String name, double confidence) {
+    /** The label as sent to the client. "confidence" is left out when the model gave no score. */
+    public Map<String, String> toResponse() {
+        return confidence == null
+                ? Map.of("name", name)
+                : Map.of("name", name, "confidence", String.valueOf(confidence));
+    }
+
+    public LabelRecord(String name, Double confidence) {
         this.name = name;
         this.confidence = confidence;
     }
 
     public Long getId() { return id; }
     public String getName() { return name; }
-    public double getConfidence() { return confidence; }
+    public Double getConfidence() { return confidence; }
     public ImageRecord getImage() { return image; }
     public void setImage(ImageRecord image) { this.image = image; }
 }

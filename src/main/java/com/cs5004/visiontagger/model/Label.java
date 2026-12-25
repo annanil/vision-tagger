@@ -17,44 +17,28 @@ public final class Label {
   /** The name of the detected label (e.g., "Cat", "Person", "Building"). */
   private final String name;
   
-  /** The confidence score as a percentage (0.0 to 100.0). */
-  private final double confidence;
+  /** Confidence as a percentage (0.0–100.0), or null for generative backends that don't score. */
+  private final Double confidence;
 
-  /**
-   * Constructs a Label with the specified name and confidence score.
-   * 
-   * @param name the name of the label (must not be null or empty)
-   * @param confidence the confidence score as a percentage (0.0 to 100.0)
-   * @throws IllegalArgumentException if name is null/empty or confidence is out of range
-   */
-  public Label(String name, double confidence) {
+  public Label(String name, Double confidence) {
     if (name == null || name.trim().isEmpty()) {
       throw new IllegalArgumentException("Label name cannot be null or empty");
     }
-    if (confidence < 0.0 || confidence > 100.0) {
+    if (confidence != null && (confidence < 0.0 || confidence > 100.0)) {
       throw new IllegalArgumentException("Confidence must be between 0.0 and 100.0");
     }
     this.name = name.trim();
     this.confidence = confidence;
   }
 
-  /**
-   * Gets the name of this label.
-   * 
-   * @return the label name
-   */
   public String getName() { return name; }
-  
-  /**
-   * Gets the confidence score for this label.
-   * 
-   * @return the confidence as a percentage (0.0 to 100.0)
-   */
-  public double getConfidence() { return confidence; }
+
+  /** Returns the confidence score, or null if the backend does not produce scores (e.g. Ollama). */
+  public Double getConfidence() { return confidence; }
 
   @Override
   public String toString() {
-    return String.format("%s (%.2f%%)", name, confidence);
+    return confidence != null ? String.format("%s (%.2f%%)", name, confidence) : name;
   }
 
   @Override
@@ -62,7 +46,7 @@ public final class Label {
     if (this == o) return true;
     if (!(o instanceof Label)) return false;
     Label other = (Label) o;
-    return Double.compare(confidence, other.confidence) == 0 && name.equals(other.name);
+    return Objects.equals(confidence, other.confidence) && name.equals(other.name);
   }
 
   @Override

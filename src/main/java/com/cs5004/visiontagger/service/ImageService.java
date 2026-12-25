@@ -87,7 +87,7 @@ public class ImageService {
 
     private Map<String, Object> toResponseMap(ImageRecord record) {
         List<Map<String, String>> labels = record.getLabels().stream()
-                .map(l -> Map.of("name", l.getName(), "confidence", String.valueOf(l.getConfidence())))
+                .map(LabelRecord::toResponse)
                 .collect(Collectors.toList());
 
         return Map.of(

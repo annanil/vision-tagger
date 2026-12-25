@@ -1,6 +1,7 @@
 package com.cs5004.visiontagger.controller;
 
 import com.cs5004.visiontagger.model.ImageRecord;
+import com.cs5004.visiontagger.model.LabelRecord;
 import com.cs5004.visiontagger.model.ShareLink;
 import com.cs5004.visiontagger.repository.ImageRepository;
 import com.cs5004.visiontagger.repository.ShareLinkRepository;
@@ -77,7 +78,7 @@ public class ShareController {
                             .map(img -> {
                                 String imageUrl = storageService.presignUrl(img.getStoragePath());
                                 List<Map<String, String>> labels = img.getLabels().stream()
-                                        .map(l -> Map.of("name", l.getName(), "confidence", String.valueOf(l.getConfidence())))
+                                        .map(LabelRecord::toResponse)
                                         .collect(Collectors.toList());
                                 return ResponseEntity.ok(Map.of(
                                         "imageUrl", imageUrl,

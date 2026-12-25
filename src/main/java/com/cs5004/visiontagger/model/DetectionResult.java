@@ -3,6 +3,7 @@ package com.cs5004.visiontagger.model;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -106,7 +107,8 @@ public final class DetectionResult {
    */
   public Label getTopLabel() {
     return labels.stream()
-                 .max((a, b) -> Double.compare(a.getConfidence(), b.getConfidence()))
+                 .filter(l -> l.getConfidence() != null)
+                 .max(Comparator.comparingDouble(Label::getConfidence))
                  .orElse(null);
   }
 
