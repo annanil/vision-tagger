@@ -1,5 +1,6 @@
 package com.cs5004.visiontagger.config;
 
+import com.cs5004.visiontagger.service.FileUrlSigner;
 import com.cs5004.visiontagger.service.LocalDiskStorageService;
 import com.cs5004.visiontagger.service.S3StorageService;
 import com.cs5004.visiontagger.service.StorageService;
@@ -20,7 +21,7 @@ public class StorageConfig {
 
     @Bean
     @ConditionalOnProperty(name = "storage.backend", havingValue = "local", matchIfMissing = true)
-    public StorageService localStorage() {
-        return new LocalDiskStorageService();
+    public StorageService localStorage(FileUrlSigner signer) {
+        return new LocalDiskStorageService(signer);
     }
 }

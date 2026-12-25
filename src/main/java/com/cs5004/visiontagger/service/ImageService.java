@@ -71,6 +71,10 @@ public class ImageService {
                 .collect(Collectors.toList());
     }
 
+    public boolean isOwner(String userId, String key) {
+        return imageRepository.existsByUserIdAndStoragePath(userId, key);
+    }
+
     public String presignUrl(String key) {
         return storageService.presignUrl(key);
     }

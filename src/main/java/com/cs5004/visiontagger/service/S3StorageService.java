@@ -31,7 +31,7 @@ public class S3StorageService implements StorageService {
 
     @Override
     public String store(MultipartFile file, String userId) {
-        String key = userId + "/" + UUID.randomUUID() + "_" + file.getOriginalFilename();
+        String key = userId + "/" + UUID.randomUUID() + "_" + Filenames.safe(file.getOriginalFilename());
         PutObjectRequest request = PutObjectRequest.builder()
                 .bucket(bucketName)
                 .key(key)
