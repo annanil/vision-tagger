@@ -8,9 +8,22 @@ function ImageUpload({onUploadSuccess}) {
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [dragging, setDragging] = useState(false);
 
   const handleFileChange = (e) => {
     setSelectedFile(e.target.files[0]);
+  }
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragging(false);
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+      setError(null);
+      setSelectedFile(file);
+    } else {
+      setError('Please drop an image file.');
+    }
   }
 
   const handleSubmit = async (e) => {
@@ -51,34 +64,36 @@ function ImageUpload({onUploadSuccess}) {
   }
 
   return (
-      <div style={{
-        border: '1px solid #ccc',
-        padding: '20px',
-        marginBottom: '20px'
-      }}>
-        <h2>Upload Image</h2>
-        <form onSubmit={handleSubmit}>
-          <div>
-            <input type="file" accept="image/*" onChange={handleFileChange}/>
+    <div className="panel">
+      <form onSubmit={handleSubmit} className="stack">
+        <label
+          className={dragging ? 'dropzone dragging' : 'dropzone'}
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={handleDrop}
+        >
+          <input type="file" accept="image/*" className="visually-hidden" onChange={handleFileChange} />
+          <strong>{selectedFile ? selectedFile.name : 'Drop an image here, or click to choose'}</strong>
+          <div className="muted small">
+            {selectedFile ? 'Click or drop to pick a different one' : 'Up to 10 MB'}
           </div>
-          <div style={{marginTop: '10px'}}>
-            <input
-                type="text"
-                placeholder="Description (optional)"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-            />
-          </div>
-          <button
-              type="submit"
-              disabled={!selectedFile || loading}
-              style={{marginTop: '10px'}}
-          >
+        </label>
+        <div className="row">
+          <input
+            type="text"
+            className="grow"
+            placeholder="Description (optional)"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+          <button type="submit" disabled={!selectedFile || loading}>
+            {loading && <span className="spinner" aria-hidden="true" />}
             {loading ? 'Analyzing...' : 'Upload & Analyze'}
           </button>
-        </form>
-        {error && <p style={{color: 'red'}}>{error}</p>}
-      </div>
+        </div>
+      </form>
+      {error && <p className="error">{error}</p>}
+    </div>
   );
 }
 

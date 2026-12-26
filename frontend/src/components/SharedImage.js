@@ -37,23 +37,23 @@ function SharedImage({ token }) {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '40px auto', padding: '16px' }}>
+    <div className="narrow shared">
       <h1>VisionTagger</h1>
       {!image && needsCode && (
-        <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '8px' }}>
+        <form onSubmit={handleSubmit} className="panel row">
           <input
-            type="password" placeholder="Access code" aria-label="Access code" required
+            type="password" placeholder="Access code" aria-label="Access code" required className="grow"
             value={code} onChange={e => setCode(e.target.value)}
           />
           <button type="submit">View</button>
         </form>
       )}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="error">{error}</p>}
       {image && (
-        <>
-          <img src={image.imageUrl} alt={image.description || 'Shared'} style={{ width: '100%', borderRadius: '4px' }} />
+        <div className="panel">
+          <img src={image.imageUrl} alt={image.description || 'Shared'} />
           {image.description && <p>{image.description}</p>}
-          <ul>
+          <ul className="tags">
             {image.labels.map((label, index) => (
               <li key={index}>
                 {label.name}
@@ -61,7 +61,7 @@ function SharedImage({ token }) {
               </li>
             ))}
           </ul>
-        </>
+        </div>
       )}
     </div>
   );

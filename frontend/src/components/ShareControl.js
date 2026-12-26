@@ -37,12 +37,12 @@ function ShareControl({ imageId }) {
   };
 
   if (!open) {
-    return <button type="button" onClick={() => setOpen(true)} style={{ marginTop: '10px' }}>Share</button>;
+    return <button type="button" onClick={() => setOpen(true)}>Share</button>;
   }
 
   return (
-    <div style={{ marginTop: '10px' }}>
-      <form onSubmit={createLink} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+    <div className="share stack">
+      <form onSubmit={createLink} className="row">
         <label>
           Expires in{' '}
           <select value={hours} onChange={e => setHours(Number(e.target.value))}>
@@ -55,6 +55,7 @@ function ShareControl({ imageId }) {
           type="text"
           placeholder="Access code (optional)"
           aria-label="Access code"
+          className="grow"
           autoComplete="off"
           value={accessCode}
           onChange={e => setAccessCode(e.target.value)}
@@ -63,19 +64,19 @@ function ShareControl({ imageId }) {
         <button type="button" onClick={() => { setOpen(false); setLink(null); setError(null); }}>Close</button>
       </form>
       {link && (
-        <div style={{ marginTop: '8px' }}>
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <input readOnly aria-label="Share link" value={link.url} onFocus={e => e.target.select()} style={{ flex: 1 }} />
+        <div>
+          <div className="row">
+            <input readOnly aria-label="Share link" value={link.url} onFocus={e => e.target.select()} className="grow" />
             <button type="button" onClick={copyLink}>{copied ? 'Copied' : 'Copy'}</button>
           </div>
           {link.protected && (
-            <p style={{ color: '#555', fontSize: '13px', margin: '4px 0 0 0' }}>
+            <p className="muted small">
               The visitor also needs the access code.
             </p>
           )}
         </div>
       )}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="error">{error}</p>}
     </div>
   );
 }
