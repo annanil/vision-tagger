@@ -11,11 +11,9 @@ import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
-@Service
 @Slf4j
 public class OllamaVisionService implements ImageAnalyzerService {
 
@@ -68,7 +66,7 @@ public class OllamaVisionService implements ImageAnalyzerService {
         List<Label> labels = Arrays.stream(rawResponse.split(","))
                 .map(String::trim)
                 .filter(s -> !s.isBlank())
-                .map(name -> new Label(capitalize(name), 85.0))
+                .map(name -> new Label(capitalize(name), null))
                 .collect(Collectors.toList());
 
         return new DetectionResult(image, labels);

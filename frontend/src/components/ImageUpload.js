@@ -3,7 +3,7 @@ import axios from "axios";
 
 const API = '/api';
 
-function ImageUpload({userId, onUploadSuccess}) {
+function ImageUpload({onUploadSuccess}) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
@@ -21,7 +21,6 @@ function ImageUpload({userId, onUploadSuccess}) {
 
     const formData = new FormData();
     formData.append('file', selectedFile);
-    formData.append('userId', userId);
     formData.append('description', description);
 
     try {
@@ -39,6 +38,8 @@ function ImageUpload({userId, onUploadSuccess}) {
         setError('Image is too large. Please choose a smaller file.');
       } else if (err.response.status === 422) {
         setError('Unsupported format. Please upload a JPEG or PNG.');
+      } else if (err.response.status === 503) {
+        setError('The image analysis service is not available. Please try again later.');
       } else if (err.response.status === 500) {
         setError('Analysis failed on the server. Check the backend logs.');
       } else {

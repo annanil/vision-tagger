@@ -5,7 +5,6 @@ import java.time.Duration;
 import java.util.UUID;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.sync.RequestBody;
@@ -16,7 +15,6 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 
-@Service
 @Slf4j
 public class S3StorageService implements StorageService {
 
@@ -33,7 +31,7 @@ public class S3StorageService implements StorageService {
 
     @Override
     public String store(MultipartFile file, String userId) {
-        String key = userId + "/" + UUID.randomUUID() + "_" + file.getOriginalFilename();
+        String key = userId + "/" + UUID.randomUUID() + "_" + Filenames.safe(file.getOriginalFilename());
         PutObjectRequest request = PutObjectRequest.builder()
                 .bucket(bucketName)
                 .key(key)

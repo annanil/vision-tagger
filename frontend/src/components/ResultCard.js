@@ -31,7 +31,8 @@ function ResultCard({ result }) {
       <ul style={{ margin: 0, paddingLeft: '20px' }}>
         {result.labels.map((label, index) => (
           <li key={index}>
-            {label.name} — {label.confidence.toFixed(1)}%
+            {label.name}
+            {Number.isFinite(label.confidence) && ` — ${label.confidence.toFixed(1)}%`}
           </li>
         ))}
       </ul>

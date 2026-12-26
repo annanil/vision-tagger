@@ -1,6 +1,7 @@
 package com.cs5004.visiontagger.controller;
 
 import com.cs5004.visiontagger.model.ImageRecord;
+import com.cs5004.visiontagger.model.LabelRecord;
 import com.cs5004.visiontagger.model.ShareLink;
 import com.cs5004.visiontagger.repository.ImageRepository;
 import com.cs5004.visiontagger.repository.ShareLinkRepository;
@@ -43,8 +44,15 @@ public class ShareController {
         return imageRepository.findById(imageId)
                 .filter(img -> img.getUserId().equals(userId))
                 .map(img -> {
-                    Integer hours = body != null ? (Integer) body.getOrDefault("expiresInHours", 72) : 72;
-                    String accessCode = body != null ? (String) body.get("accessCode") : null;
+                    Object hoursValue = body != null ? body.getOrDefault("expiresInHours", 72) : 72;
+                    Object codeValue = body != null ? body.get("accessCode") : null;
+                    if (!(hoursValue instanceof Integer hours)) {
+                        return ResponseEntity.badRequest().body(Map.of("error", "expiresInHours must be a whole number"));
+                    }
+                    if (codeValue != null && !(codeValue instanceof String)) {
+                        return ResponseEntity.badRequest().body(Map.of("error", "accessCode must be text"));
+                    }
+                    String accessCode = (String) codeValue;
 
                     LocalDateTime expiresAt = LocalDateTime.now().plusHours(hours);
                     String hashCode = accessCode != null ? passwordEncoder.encode(accessCode) : null;
@@ -77,7 +85,7 @@ public class ShareController {
                             .map(img -> {
                                 String imageUrl = storageService.presignUrl(img.getStoragePath());
                                 List<Map<String, String>> labels = img.getLabels().stream()
-                                        .map(l -> Map.of("name", l.getName(), "confidence", String.valueOf(l.getConfidence())))
+                                        .map(LabelRecord::toResponse)
                                         .collect(Collectors.toList());
                                 return ResponseEntity.ok(Map.of(
                                         "imageUrl", imageUrl,

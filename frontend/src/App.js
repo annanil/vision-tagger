@@ -24,7 +24,7 @@ function App() {
 
   useEffect(() => {
     if (!currentUser) return;
-    axios.get(`/api/images/user/${currentUser.userId}`)
+    axios.get('/api/images/history')
       .then(response => setResults(formatResults(response.data)))
       .catch(err => console.error("Failed to load history:", err));
   }, [currentUser]);
@@ -58,7 +58,7 @@ function App() {
     setIsSearching(true);
     try {
       const { data } = await axios.get('/api/images/search', {
-        params: { userId: currentUser.userId, q: searchQuery.trim() }
+        params: { q: searchQuery.trim() }
       });
       setResults(formatResults(data));
     } catch (err) {
@@ -70,7 +70,7 @@ function App() {
     setSearchQuery('');
     setIsSearching(false);
     try {
-      const { data } = await axios.get(`/api/images/user/${currentUser.userId}`);
+      const { data } = await axios.get('/api/images/history');
       setResults(formatResults(data));
     } catch (err) {
       console.error("Failed to reload history:", err);
@@ -141,7 +141,6 @@ function App() {
       </div>
 
       <ImageUpload
-        userId={currentUser.userId}
         onUploadSuccess={(newResult) => setResults(prev => [newResult, ...prev])}
       />
 
