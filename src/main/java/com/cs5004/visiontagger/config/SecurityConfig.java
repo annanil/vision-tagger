@@ -1,5 +1,6 @@
 package com.cs5004.visiontagger.config;
 
+import jakarta.servlet.DispatcherType;
 import com.cs5004.visiontagger.filter.JwtAuthFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,6 +28,8 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                // Let error responses keep their real status instead of becoming 401.
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/share/**").permitAll()
                 // Checked by signature in ImageController, because <img> sends no token.

@@ -44,8 +44,15 @@ public class ShareController {
         return imageRepository.findById(imageId)
                 .filter(img -> img.getUserId().equals(userId))
                 .map(img -> {
-                    Integer hours = body != null ? (Integer) body.getOrDefault("expiresInHours", 72) : 72;
-                    String accessCode = body != null ? (String) body.get("accessCode") : null;
+                    Object hoursValue = body != null ? body.getOrDefault("expiresInHours", 72) : 72;
+                    Object codeValue = body != null ? body.get("accessCode") : null;
+                    if (!(hoursValue instanceof Integer hours)) {
+                        return ResponseEntity.badRequest().body(Map.of("error", "expiresInHours must be a whole number"));
+                    }
+                    if (codeValue != null && !(codeValue instanceof String)) {
+                        return ResponseEntity.badRequest().body(Map.of("error", "accessCode must be text"));
+                    }
+                    String accessCode = (String) codeValue;
 
                     LocalDateTime expiresAt = LocalDateTime.now().plusHours(hours);
                     String hashCode = accessCode != null ? passwordEncoder.encode(accessCode) : null;

@@ -47,6 +47,10 @@ public class AuthController {
         String username = body.get("username");
         String password = body.get("password");
 
+        if (username == null || password == null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "username and password are required"));
+        }
+
         return userService.findByUsername(username)
                 .filter(user -> passwordEncoder.matches(password, user.getPasswordHash()))
                 .map(user -> {
