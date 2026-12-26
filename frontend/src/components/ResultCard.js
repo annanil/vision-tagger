@@ -15,30 +15,30 @@ function ResultCard({ result }) {
   const rawKey = result.image.storagePath.split('/').pop();
   const filename = rawKey.substring(rawKey.indexOf('_') + 1);
 
+  // The server sends local time without a zone; keep it as is if the browser can't read it.
+  const uploaded = new Date(result.detectedAt);
+  const uploadedText = Number.isNaN(uploaded.getTime())
+    ? result.detectedAt
+    : uploaded.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
   return (
-    <div style={{ border: '1px solid #eee', padding: '15px', marginBottom: '10px', borderRadius: '6px' }}>
-      {imageUrl && (
-        <img
-          src={imageUrl}
-          alt={filename}
-          style={{ width: '100%', maxHeight: '250px', objectFit: 'cover', borderRadius: '4px', marginBottom: '10px' }}
-        />
-      )}
-      <h3 style={{ margin: '0 0 4px 0' }}>{filename}</h3>
-      {result.description && (
-        <p style={{ color: '#555', fontSize: '13px', margin: '0 0 6px 0' }}>{result.description}</p>
-      )}
-      <p style={{ color: '#aaa', fontSize: '12px', margin: '0 0 10px 0' }}>{result.detectedAt}</p>
-      <ul style={{ margin: 0, paddingLeft: '20px' }}>
-        {result.labels.map((label, index) => (
-          <li key={index}>
-            {label.name}
-            {Number.isFinite(label.confidence) && ` — ${label.confidence.toFixed(1)}%`}
-          </li>
-        ))}
-      </ul>
-      {result.imageId && <ShareControl imageId={result.imageId} />}
-    </div>
+    <article className="card">
+      {imageUrl && <img className="card-image" src={imageUrl} alt={filename} />}
+      <div className="card-body">
+        <h3>{filename}</h3>
+        {result.description && <p className="muted small">{result.description}</p>}
+        <p className="muted small">{uploadedText}</p>
+        <ul className="tags">
+          {result.labels.map((label, index) => (
+            <li key={index}>
+              {label.name}
+              {Number.isFinite(label.confidence) && ` — ${label.confidence.toFixed(1)}%`}
+            </li>
+          ))}
+        </ul>
+        {result.imageId && <ShareControl imageId={result.imageId} />}
+      </div>
+    </article>
   );
 }
 

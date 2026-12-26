@@ -94,87 +94,89 @@ function App() {
 
   if (!currentUser) {
     return (
-      <div style={{ textAlign: 'center', marginTop: '80px', maxWidth: '360px', margin: '80px auto' }}>
+      <div className="narrow">
         <h1>VisionTagger</h1>
-        <p style={{ color: '#666' }}>Privacy-first self-hosted image search</p>
+        <p className="muted">Privacy-first self-hosted image search</p>
 
-        <div style={{ marginBottom: '16px' }}>
-          <button onClick={() => setAuthMode('login')}
-            style={{ marginRight: '8px', fontWeight: authMode === 'login' ? 'bold' : 'normal' }}>
-            Login
-          </button>
-          <button onClick={() => setAuthMode('register')}
-            style={{ fontWeight: authMode === 'register' ? 'bold' : 'normal' }}>
-            Register
-          </button>
-        </div>
+        <div className="panel">
+          <div className="tabs">
+            <button type="button" onClick={() => setAuthMode('login')}
+              className={authMode === 'login' ? 'active' : ''}>
+              Login
+            </button>
+            <button type="button" onClick={() => setAuthMode('register')}
+              className={authMode === 'register' ? 'active' : ''}>
+              Register
+            </button>
+          </div>
 
-        <form onSubmit={handleAuth} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <input
-            type="text" placeholder="Username" required
-            value={form.username}
-            onChange={e => setForm(f => ({ ...f, username: e.target.value }))}
-          />
-          {authMode === 'register' && (
+          <form onSubmit={handleAuth} className="stack">
             <input
-              type="email" placeholder="Email (optional)"
-              value={form.email}
-              onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+              type="text" placeholder="Username" required
+              value={form.username}
+              onChange={e => setForm(f => ({ ...f, username: e.target.value }))}
             />
-          )}
-          <input
-            type="password" placeholder="Password" required
-            value={form.password}
-            onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-          />
-          <button type="submit">{authMode === 'login' ? 'Login' : 'Register'}</button>
-        </form>
-        {authError && <p style={{ color: 'red', marginTop: '8px' }}>{authError}</p>}
+            {authMode === 'register' && (
+              <input
+                type="email" placeholder="Email (optional)"
+                value={form.email}
+                onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+              />
+            )}
+            <input
+              type="password" placeholder="Password" required
+              value={form.password}
+              onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
+            />
+            <button type="submit">{authMode === 'login' ? 'Login' : 'Register'}</button>
+          </form>
+          {authError && <p className="error">{authError}</p>}
+        </div>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '16px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1 style={{ margin: 0 }}>VisionTagger</h1>
-        <div>
-          <span style={{ color: '#666', marginRight: '12px' }}>{currentUser.username}</span>
+    <div className="page">
+      <header className="topbar">
+        <h1>VisionTagger</h1>
+        <div className="topbar-user">
+          <span className="muted">{currentUser.username}</span>
           <button onClick={handleLogout}>Logout</button>
         </div>
-      </div>
+      </header>
 
-      <ImageUpload
-        onUploadSuccess={handleClearSearch}
-      />
+      <ImageUpload onUploadSuccess={handleClearSearch} />
 
-      <form onSubmit={handleSearch} style={{ display: 'flex', gap: '8px', margin: '16px 0' }}>
+      <form onSubmit={handleSearch} className="row search">
         <input
           type="text"
+          className="grow"
           placeholder="Search by label or description..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          style={{ flex: 1, padding: '6px 10px' }}
         />
         <button type="submit">Search</button>
         {isSearching && <button type="button" onClick={handleClearSearch}>Clear</button>}
       </form>
 
-      <h2 style={{ marginTop: 0 }}>
+      <h2>
         {isSearching
           ? `Results for "${searchQuery}" (${results.length})`
           : `All images (${results.length})`}
       </h2>
 
       {results.length === 0 && (
-        <p style={{ color: '#888' }}>
+        <p className="muted empty">
           {isSearching ? 'No images matched your search.' : 'No images yet. Upload one above.'}
         </p>
       )}
 
-      {results.map((result) => (
-        <ResultCard key={result.imageId} result={result} />
-      ))}
+      <div className="grid">
+        {results.map((result) => (
+          <ResultCard key={result.imageId} result={result} />
+        ))}
+      </div>
     </div>
   );
 }
