@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import ImageUpload from "./components/ImageUpload";
 import ResultCard from "./components/ResultCard";
+import SharedImage from "./components/SharedImage";
 
 // Attach JWT to every request automatically
 axios.interceptors.request.use(config => {
@@ -88,6 +89,9 @@ function App() {
     }))
   }));
 
+  const shareToken = new URLSearchParams(window.location.search).get('share');
+  if (shareToken) return <SharedImage token={shareToken} />;
+
   if (!currentUser) {
     return (
       <div style={{ textAlign: 'center', marginTop: '80px', maxWidth: '360px', margin: '80px auto' }}>
@@ -141,7 +145,7 @@ function App() {
       </div>
 
       <ImageUpload
-        onUploadSuccess={(newResult) => setResults(prev => [newResult, ...prev])}
+        onUploadSuccess={handleClearSearch}
       />
 
       <form onSubmit={handleSearch} style={{ display: 'flex', gap: '8px', margin: '16px 0' }}>
@@ -168,8 +172,8 @@ function App() {
         </p>
       )}
 
-      {results.map((result, index) => (
-        <ResultCard key={result.imageId || index} result={result} />
+      {results.map((result) => (
+        <ResultCard key={result.imageId} result={result} />
       ))}
     </div>
   );
