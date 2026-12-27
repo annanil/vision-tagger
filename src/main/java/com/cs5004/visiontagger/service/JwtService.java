@@ -6,6 +6,7 @@ import io.jsonwebtoken.security.Keys;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import javax.crypto.SecretKey;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +18,11 @@ public class JwtService {
 
     @Value("${jwt.expiry-hours}")
     private long expiryHours;
+
+    @PostConstruct
+    void checkSecret() {
+        SigningSecret.requirePrivate(secret);
+    }
 
     public String generateToken(String userId) {
         return Jwts.builder()
