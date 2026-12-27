@@ -30,6 +30,9 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Let error responses keep their real status instead of becoming 401.
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                // The built frontend, which Docker serves from this app. It holds no user data.
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/static/**",
+                        "/favicon.ico", "/logo*.png", "/manifest.json", "/robots.txt").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/share/**").permitAll()
                 // Checked by signature in ImageController, because <img> sends no token.

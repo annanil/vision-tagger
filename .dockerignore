@@ -1,0 +1,9 @@
+# Send only what the Dockerfile copies; keeps secrets and photos out of the build.
+*
+!pom.xml
+!src
+!docker-entrypoint.sh
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/public
+!frontend/src
