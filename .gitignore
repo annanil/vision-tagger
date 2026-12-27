@@ -59,6 +59,9 @@ INTERVIEW_CHEAT_SHEET.md
 MANUAL.md
 
 .DS_Store
+
+# Local secrets (read by Docker Compose)
+.env
 *.jpg
 *.pdf
 

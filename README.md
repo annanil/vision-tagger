@@ -29,6 +29,9 @@ VisionTagger fills that gap: content-based image search that runs on your hardwa
 ### Docker Compose (zero AWS required)
 
 ```bash
+# Create your private signing secret (first run only; .env is not committed)
+echo "JWT_SECRET=$(openssl rand -hex 32)" > .env
+
 # Build the JAR
 mvn clean package -DskipTests
 
@@ -56,6 +59,7 @@ psql visiontagger -c "GRANT ALL PRIVILEGES ON DATABASE visiontagger TO visiontag
 ollama pull llava
 
 # 3. Start the backend (Terminal 1)
+export JWT_SECRET=$(openssl rand -hex 32)   # keep the same value to stay logged in across restarts
 mvn spring-boot:run
 
 # 4. Start the frontend (Terminal 2)
@@ -76,7 +80,7 @@ Edit `src/main/resources/application.properties` or override with environment va
 | `storage.backend` | `local` | `local` or `s3` |
 | `ollama.base-url` | `http://localhost:11434` | Ollama server URL |
 | `storage.local.path` | `./data/images` | Disk path for local storage |
-| `jwt.secret` | *(change this)* | Min 32-character signing secret |
+| `jwt.secret` | *(none, required)* | Private signing secret, at least 32 characters. Set `JWT_SECRET` |
 | `jwt.expiry-hours` | `24` | Token lifetime |
 | `aws.s3.bucket` | `visiontagger-uploads` | Required only when `storage.backend=s3` |
 
