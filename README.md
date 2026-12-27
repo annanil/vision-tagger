@@ -28,22 +28,19 @@ VisionTagger fills that gap: content-based image search that runs on your hardwa
 
 ### Docker Compose (zero AWS required)
 
+Only Docker is needed.
+
 ```bash
-# Create your private signing secret (first run only; .env is not committed)
-echo "JWT_SECRET=$(openssl rand -hex 32)" > .env
-
-# Build the JAR
-mvn clean package -DskipTests
-
-# Start the full stack
 docker compose up --build
-
-# Pull the vision model into Ollama (first run only, ~4 GB)
-docker exec -it $(docker compose ps -q ollama) ollama pull llava
-
-# Open the app
-open http://localhost:8080
 ```
+
+Then open http://localhost:8080.
+
+The first start takes a while: Docker builds the frontend and backend, then downloads the LLaVA model (about 4 GB). Later starts reuse both.
+
+A private signing secret is generated on the first start and kept in a Docker volume. To use your own, put `JWT_SECRET=...` (at least 32 characters) in a `.env` file, which is not committed.
+
+Ports 8080 and 11434 must be free, so stop a locally running Ollama first.
 
 ### Local Development
 
@@ -80,7 +77,7 @@ Edit `src/main/resources/application.properties` or override with environment va
 | `storage.backend` | `local` | `local` or `s3` |
 | `ollama.base-url` | `http://localhost:11434` | Ollama server URL |
 | `storage.local.path` | `./data/images` | Disk path for local storage |
-| `jwt.secret` | *(none, required)* | Private signing secret, at least 32 characters. Set `JWT_SECRET` |
+| `jwt.secret` | *(none, required)* | Private signing secret, at least 32 characters. Set `JWT_SECRET`; Docker Compose generates one if unset |
 | `jwt.expiry-hours` | `24` | Token lifetime |
 | `aws.s3.bucket` | `visiontagger-uploads` | Required only when `storage.backend=s3` |
 
