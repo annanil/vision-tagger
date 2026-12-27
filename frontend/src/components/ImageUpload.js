@@ -18,11 +18,11 @@ function ImageUpload({onUploadSuccess}) {
     e.preventDefault();
     setDragging(false);
     const file = e.dataTransfer.files[0];
-    if (file && file.type.startsWith('image/')) {
+    if (file && ['image/jpeg', 'image/png'].includes(file.type)) {
       setError(null);
       setSelectedFile(file);
     } else {
-      setError('Please drop an image file.');
+      setError('Please drop a JPEG or PNG image.');
     }
   }
 
@@ -72,10 +72,10 @@ function ImageUpload({onUploadSuccess}) {
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
         >
-          <input type="file" accept="image/*" className="visually-hidden" onChange={handleFileChange} />
+          <input type="file" accept="image/jpeg,image/png" className="visually-hidden" onChange={handleFileChange} />
           <strong>{selectedFile ? selectedFile.name : 'Drop an image here, or click to choose'}</strong>
           <div className="muted small">
-            {selectedFile ? 'Click or drop to pick a different one' : 'Up to 10 MB'}
+            {selectedFile ? 'Click or drop to pick a different one' : 'JPEG or PNG, up to 10 MB'}
           </div>
         </label>
         <div className="row">

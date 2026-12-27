@@ -38,6 +38,15 @@ public class LocalDiskStorageService implements StorageService {
     }
 
     @Override
+    public void delete(String key) {
+        try {
+            Files.deleteIfExists(resolve(key));
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to delete file: " + key, e);
+        }
+    }
+
+    @Override
     public byte[] load(String key) {
         try {
             return Files.readAllBytes(resolve(key));

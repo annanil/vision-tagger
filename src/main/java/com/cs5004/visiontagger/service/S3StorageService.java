@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
@@ -35,7 +36,7 @@ public class S3StorageService implements StorageService {
         PutObjectRequest request = PutObjectRequest.builder()
                 .bucket(bucketName)
                 .key(key)
-                .contentType(file.getContentType())
+                .contentType(contentType(file))
                 .build();
         try {
             s3Client.putObject(request, RequestBody.fromInputStream(file.getInputStream(), file.getSize()));
@@ -44,6 +45,20 @@ public class S3StorageService implements StorageService {
         }
         log.info("Uploaded to S3: {}/{}", bucketName, key);
         return key;
+    }
+
+    /** The type found in the bytes, so S3 never serves a file as whatever the client claimed. */
+    private String contentType(MultipartFile file) {
+        try {
+            return ImageType.mimeType(file.getBytes()).orElse("application/octet-stream");
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to upload to S3", e);
+        }
+    }
+
+    @Override
+    public void delete(String key) {
+        s3Client.deleteObject(DeleteObjectRequest.builder().bucket(bucketName).key(key).build());
     }
 
     @Override
