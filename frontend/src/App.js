@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import ImageUpload from "./components/ImageUpload";
 import ResultCard from "./components/ResultCard";
-import SharedImage from "./components/SharedImage";
 
 // Attach JWT to every request automatically
 axios.interceptors.request.use(config => {
@@ -88,9 +87,6 @@ function App() {
       confidence: parseFloat(l.confidence),
     }))
   }));
-
-  const shareToken = new URLSearchParams(window.location.search).get('share');
-  if (shareToken) return <SharedImage token={shareToken} />;
 
   if (!currentUser) {
     return (

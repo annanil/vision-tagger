@@ -66,8 +66,7 @@ public class ImageController {
     }
 
     /**
-     * Serves locally-stored images when storage.backend=local. No login token is needed:
-     * the signature shows the link came from presign or from a valid share link.
+     * Serves stored images. No login token is needed: the signature shows the link came from presign.
      */
     @GetMapping("/file/**")
     public ResponseEntity<byte[]> serveFile(jakarta.servlet.http.HttpServletRequest request,

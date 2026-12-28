@@ -7,9 +7,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/visiontagger
       SPRING_DATASOURCE_USERNAME: visiontagger
       SPRING_DATASOURCE_PASSWORD: visiontagger
-      IMAGE_ANALYZER: ollama
       OLLAMA_BASE_URL: http://ollama:11434
-      STORAGE_BACKEND: local
       STORAGE_LOCAL_PATH: /data/images
       # Optional: without it the container generates its own and keeps it in secret_data
       JWT_SECRET: ${JWT_SECRET:-}

@@ -1,32 +1,23 @@
 # VisionTagger
 
-A privacy-first self-hosted image search engine. Upload images, get AI-generated content labels, search your library by what's in the photos — not filenames. Runs entirely on your own server.
+Private photo search that runs on your own machine. Upload photos, a local vision model tags them, and you search by
+what is in the picture. No photo is sent to a cloud service.
 
----
+This is a study project built to answer one question: what do you give up by tagging photos locally instead of using a
+cloud service? [The evaluation](evaluation/README.md) compares the local model with Amazon Rekognition on 150 photos.
+For real photo libraries, mature tools such as Immich and PhotoPrism already do this well.
 
-## The Problem
+## Where it fails
 
-Google Photos and iCloud require sending your images to a third-party cloud for analysis. Clinics, journalists, legal teams, and NGOs with sensitive photo archives cannot do that. There is no simple, open-source, self-hostable alternative.
+- **The model server can run out of memory** in a long batch of uploads. 8 of 150 failed in the evaluation; all
+  succeeded on retry.
+- **Search misses related words.** Searching "person" found 12 of 72 photos with people, because the model often writes
+  "man" or "woman".
+- **Search matches parts of words.** "car" also matches "carpet".
+- **Tagging is slow on a CPU:** about 31 seconds a photo on the test laptop.
+- **Not hardened for real use:** no HTTPS, no encryption of stored photos, no limit on password guesses.
 
-VisionTagger fills that gap: content-based image search that runs on your hardware, with a single config flag to switch between a local AI model (air-gapped) and AWS Rekognition (high accuracy).
-
----
-
-## Features
-
-- **Swappable AI backends** — `image.analyzer=ollama` (local, air-gapped) or `rekognition` (AWS, high accuracy)
-- **Swappable storage** — `storage.backend=local` (disk volume) or `s3` (AWS S3)
-- **Content search** — "outdoor mountain" finds images tagged Hiking, Nature, Landscape
-- **Deduplication** — SHA-256 hash check; same image uploaded twice returns cached result, zero AI cost
-- **JWT authentication** — stateless token auth, BCrypt passwords, multi-user
-- **Secure share links** — expiring URLs with optional access codes, accessible without login
-- **One-command deploy** — `docker compose up` starts app + PostgreSQL + Ollama, no AWS account needed
-
----
-
-## Quick Start
-
-### Docker Compose (zero AWS required)
+## Run it
 
 Only Docker is needed.
 
@@ -36,110 +27,73 @@ docker compose up --build
 
 Then open http://localhost:8080.
 
-The first start takes a while: Docker builds the frontend and backend, then downloads the Qwen3-VL model (about 3.3 GB). Later starts reuse both.
+The first start takes a while: Docker builds the frontend and backend, then downloads the Qwen3-VL model (about
+3.3 GB). Later starts reuse both. Ports 8080 and 11434 must be free, so stop a locally running Ollama first.
 
-A private signing secret is generated on the first start and kept in a Docker volume. To use your own, put `JWT_SECRET=...` (at least 32 characters) in a `.env` file, which is not committed.
+A private signing secret is generated on the first start and kept in a Docker volume. To use your own, put
+`JWT_SECRET=...` (at least 32 characters) in a `.env` file, which is not committed.
 
-Ports 8080 and 11434 must be free, so stop a locally running Ollama first.
+## How it works
 
-### Local Development
+- **Upload:** only JPEG and PNG, identified by their first bytes, up to 10 MB. The same photo uploaded twice by one
+  user returns the saved result. If tagging fails, the stored file is removed.
+- **Tagging:** the model's answer is split into at most 10 distinct labels.
+- **Search:** finds photos whose labels or description contain the text you type.
+- **Access:** you log in with a password (stored with BCrypt). Photos are visible only to their owner, through signed
+  links that expire after 15 minutes.
 
-**Prerequisites:** Java 17, Maven, Node 18+, PostgreSQL 16, [Ollama](https://ollama.com)
+The model and the file storage each sit behind a Java interface, so tests can replace them with stand-ins.
+
+## Develop
+
+Needs Java 17, Maven, Node 18 or later, PostgreSQL 16 and [Ollama](https://ollama.com).
 
 ```bash
-# 1. Create the database
 createdb visiontagger
 psql visiontagger -c "CREATE USER visiontagger WITH PASSWORD 'visiontagger';"
 psql visiontagger -c "GRANT ALL PRIVILEGES ON DATABASE visiontagger TO visiontagger;"
-
-# 2. Pull the vision model
 ollama pull qwen3-vl:4b-instruct
+```
 
-# 3. Start the backend (Terminal 1)
-export JWT_SECRET=$(openssl rand -hex 32)   # keep the same value to stay logged in across restarts
+Start the backend (port 8080). Keep the same secret to stay logged in across restarts.
+
+```bash
+export JWT_SECRET=$(openssl rand -hex 32)
 mvn spring-boot:run
+```
 
-# 4. Start the frontend (Terminal 2)
+Start the frontend (port 3000) in a second terminal.
+
+```bash
 cd frontend && npm install && npm start
 ```
 
-Backend: `http://localhost:8080` — Frontend dev server: `http://localhost:3000`
-
----
+Tests: `mvn verify` (needs PostgreSQL) and `npm test` in `frontend/`.
 
 ## Configuration
 
-Edit `src/main/resources/application.properties` or override with environment variables:
-
 | Property | Default | Description |
 |---|---|---|
-| `image.analyzer` | `ollama` | `ollama` or `rekognition` |
-| `storage.backend` | `local` | `local` or `s3` |
 | `ollama.base-url` | `http://localhost:11434` | Ollama server URL |
-| `ollama.model` | `qwen3-vl:4b-instruct` | Ollama vision model. Docker Compose downloads this default |
-| `storage.local.path` | `./data/images` | Disk path for local storage |
-| `jwt.secret` | *(none, required)* | Private signing secret, at least 32 characters. Set `JWT_SECRET`; Docker Compose generates one if unset |
-| `jwt.expiry-hours` | `24` | Token lifetime |
-| `aws.s3.bucket` | `visiontagger-uploads` | Required only when `storage.backend=s3` |
+| `ollama.model` | `qwen3-vl:4b-instruct` | Vision model. Docker Compose downloads this default |
+| `storage.local.path` | `./data/images` | Where photos are kept |
+| `jwt.secret` | none, required | Signing secret, at least 32 characters. Set `JWT_SECRET`; Docker Compose generates one |
+| `jwt.expiry-hours` | `24` | Login lifetime |
 
-**To switch to cloud mode**, set both:
-```properties
-image.analyzer=rekognition
-storage.backend=s3
-```
-AWS credentials are read from the standard provider chain (`~/.aws/credentials` or environment variables).
+## API
 
----
-
-## API Reference
-
-| Method | Endpoint | Auth | Description |
+| Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/api/auth/register` | Public | Register: `{username, email?, password}` → `{token, userId}` |
-| POST | `/api/auth/login` | Public | Login: `{username, password}` → `{token, userId}` |
-| POST | `/api/images/upload` | JWT | Upload + analyze image (multipart) |
-| GET | `/api/images/user/{userId}` | JWT | Full image history |
-| GET | `/api/images/search?userId=&q=` | JWT | Search by label or description |
-| GET | `/api/images/presign?key=` | JWT | Get display URL (presigned S3 or local serve) |
-| GET | `/api/images/file/**` | JWT | Serve locally-stored image bytes |
-| POST | `/api/images/{id}/share` | JWT | Create share link: `{expiresInHours, accessCode?}` |
-| GET | `/api/share/{token}?code=` | Public | Access shared image |
+| POST | `/api/auth/register` | Public | `{username, email?, password}`, returns `{token, userId}` |
+| POST | `/api/auth/login` | Public | `{username, password}`, returns `{token, userId}` |
+| POST | `/api/images/upload` | Login | Upload and tag a photo (multipart) |
+| GET | `/api/images/history` | Login | Your photos |
+| GET | `/api/images/search?q=` | Login | Search your photos |
+| GET | `/api/images/presign?key=` | Login | Get a signed link to your photo |
+| GET | `/api/images/file/**` | Signed link | The photo itself |
 
----
+## Built with
 
-## Tech Stack
+Java 17, Spring Boot 4, Spring Security, PostgreSQL 16, React 19, Ollama with Qwen3-VL 4B, Docker Compose.
 
-| Layer | Technology |
-|---|---|
-| Backend | Spring Boot 4.0.3, Java 17, Maven |
-| Database | PostgreSQL 16, Spring Data JPA / Hibernate |
-| AI — local | Ollama + Qwen3-VL 4B (vision-language model) |
-| AI — cloud | AWS Rekognition (`DetectLabels`) |
-| Storage — local | Local disk / Docker volume |
-| Storage — cloud | AWS S3 + presigned URLs |
-| Auth | Spring Security 6, JJWT 0.12.6, BCrypt |
-| Frontend | React 19, Axios |
-| Infrastructure | Docker Compose |
-
----
-
-## Project Structure
-
-```
-src/main/java/com/cs5004/visiontagger/
-├── config/         AwsConfig, AnalyzerConfig, StorageConfig, SecurityConfig, AppConfig
-├── controller/     ImageController, AuthController, ShareController
-├── filter/         JwtAuthFilter
-├── model/          ImageRecord, LabelRecord, UserAccount, ShareLink  (JPA entities)
-│                   Image, Label, DetectionResult                      (domain objects)
-├── repository/     ImageRepository, UserRepository, ShareLinkRepository
-└── service/        ImageService, OllamaVisionService, RekognitionService,
-                    LocalDiskStorageService, S3StorageService,
-                    JwtService, UserService
-
-frontend/src/
-├── App.js                  Auth flow, search bar, history list
-└── components/
-    ├── ImageUpload.js       File picker + upload form
-    └── ResultCard.js        Image display + label list
-```
+An earlier version also offered Amazon Rekognition, S3 storage and share links. It is kept at tag `v1-cloud-eval`.
