@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Scene labelling</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 16px; display: flex; gap: 20px; flex-wrap: wrap; }
+  #photo { flex: 1 1 480px; min-width: 0; }
+  img { max-width: 100%; max-height: 86vh; }
+  aside { flex: 0 1 360px; }
+  label { display: flex; gap: 8px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+  label:has(input:checked) { border-color: #2857c5; background: #e8eefc; }
+  small { display: block; color: #555; }
+  button { font: inherit; padding: 6px 14px; margin: 4px 4px 0 0; }
+</style>
+<div id="photo"><img id="image" alt="photo to label"></div>
+<aside>
+  <p id="progress"></p>
+  <div id="boxes"></div>
+  <button id="back">Back</button>
+  <button id="next">Save and next (Enter)</button>
+  <button id="export">Download labels</button>
+  <p><small>Keys 1–8 tick a scene. Tick nothing if none applies, then press Enter.
+  Your answers are kept in this browser.</small></p>
+</aside>
+<script>
+const files = __FILES__, scenes = __SCENES__, names = Object.keys(scenes), KEY = "scene-labels";
+const labels = JSON.parse(localStorage.getItem(KEY) || "{}");
+const $ = id => document.getElementById(id);
+let at = Math.max(0, files.findIndex(f => !(f in labels)));
+
+names.forEach((name, n) => {
+  const row = document.createElement("label"), box = document.createElement("input"), text = document.createElement("span");
+  const help = document.createElement("small");
+  box.type = "checkbox";
+  box.value = name;
+  help.textContent = scenes[name];
+  text.append(`${n + 1}. ${name}`, help);
+  row.append(box, text);
+  $("boxes").append(row);
+});
+
+const boxes = () => [...document.querySelectorAll("#boxes input")];
+function show() {
+  $("image").src = "images/" + files[at];
+  boxes().forEach(box => box.checked = (labels[files[at]] || []).includes(box.value));
+  const done = files.filter(f => f in labels).length;
+  $("progress").textContent = `Image ${at + 1} of ${files.length} · ${done} labelled` + (done === files.length ? " · all done, download the labels" : "");
+}
+function save() {
+  labels[files[at]] = boxes().filter(b => b.checked).map(b => b.value);
+  localStorage.setItem(KEY, JSON.stringify(labels));
+  at = Math.min(at + 1, files.length - 1);
+  show();
+}
+$("next").onclick = save;
+$("back").onclick = () => { at = Math.max(at - 1, 0); show(); };
+$("export").onclick = () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(labels, null, 1)], { type: "application/json" }));
+  link.download = "scene_labels.json";
+  link.click();
+};
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const box = boxes()[Number(e.key) - 1];
+  if (box) box.checked = !box.checked;
+  else if (e.key === "Enter") { e.preventDefault(); save(); }
+});
+show();
+</script>
+</html>
