@@ -25,7 +25,7 @@ public class OllamaVisionService implements ImageAnalyzerService {
     private static final Map<String, Object> OPTIONS =
             Map.of("num_predict", 256, "temperature", 0.2, "repeat_penalty", 1.1);
 
-    /** The same limit Rekognition is asked for. */
+    /** Keeps a long or repetitive answer from filling the library with labels. */
     private static final int MAX_LABELS = 10;
 
     private final RestTemplate restTemplate;

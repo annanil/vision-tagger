@@ -5,7 +5,7 @@ import java.util.Optional;
 
 /**
  * Identifies an image by its first bytes. The client's filename and Content-Type are not trusted.
- * Only JPEG and PNG are listed because Rekognition accepts nothing else.
+ * Only JPEG and PNG are accepted.
  */
 final class ImageType {
 

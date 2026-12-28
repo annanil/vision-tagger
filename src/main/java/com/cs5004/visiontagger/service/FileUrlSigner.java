@@ -12,8 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Signs short-lived links to locally stored files, the local-disk counterpart of an S3
- * presigned URL. A browser's {@code <img>} request carries no Authorization header, so the
+ * Signs short-lived links to stored files. A browser's {@code <img>} request carries no Authorization header, so the
  * link itself has to prove that the server handed it out.
  */
 @Component
