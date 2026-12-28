@@ -71,4 +71,18 @@ scores. The scene labels were reviewed once (`review.py`) before either model ra
 
 ## Changes after writing
 
-None.
+Added with the scripts, before either model ran:
+
+- A query that returns nothing has no precision: it is left out of the precision average, and the number of such
+  queries is reported. Its recall and F1 are 0.
+- Whole-word search still matches a plural (`s` or `es`).
+- A Qwen timeout is 300 seconds, as in the app.
+
+## Running it
+
+```bash
+python3 -I evaluation/run_qwen.py
+mvn test -Dtest=EvaluationRekognitionRun -Deval.rekognition=true    # uses the vision-tagger AWS profile
+mvn test -Dtest=EvaluationSearchRun -Deval.search=true              # needs the database
+python3 -I evaluation/score.py
+```
