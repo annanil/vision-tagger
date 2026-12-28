@@ -48,12 +48,12 @@ services:
       timeout: 5s
       retries: 10
 
-  # Downloads the vision model on the first start (about 4 GB), then exits.
+  # Downloads the vision model on the first start (about 3.3 GB), then exits.
   ollama-pull:
     image: ollama/ollama
     environment:
       OLLAMA_HOST: http://ollama:11434
-    entrypoint: ["/bin/sh", "-c", "ollama list | grep -q '^llava' || ollama pull llava"]
+    entrypoint: ["/bin/sh", "-c", "ollama list | grep -q '^qwen3-vl:4b-instruct' || ollama pull qwen3-vl:4b-instruct"]
     depends_on:
       ollama:
         condition: service_healthy

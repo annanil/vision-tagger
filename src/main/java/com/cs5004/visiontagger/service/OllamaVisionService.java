@@ -21,11 +21,21 @@ public class OllamaVisionService implements ImageAnalyzerService {
             "List all objects, scenes, people, and activities visible in this image. " +
             "Respond with only a comma-separated list of short phrases, nothing else.";
 
+    // A small model can repeat itself until its context is full, so bound what it may write.
+    private static final Map<String, Object> OPTIONS =
+            Map.of("num_predict", 256, "temperature", 0.2, "repeat_penalty", 1.1);
+
+    /** The same limit Rekognition is asked for. */
+    private static final int MAX_LABELS = 10;
+
     private final RestTemplate restTemplate;
     private final StorageService storageService;
 
     @Value("${ollama.base-url}")
     private String ollamaBaseUrl;
+
+    @Value("${ollama.model}")
+    private String model;
 
     public OllamaVisionService(RestTemplate restTemplate, StorageService storageService) {
         this.restTemplate = restTemplate;
@@ -34,16 +44,17 @@ public class OllamaVisionService implements ImageAnalyzerService {
 
     @Override
     public DetectionResult detect(Image image) {
-        log.info("Calling Ollama/LLaVA for: {}", image.getStoragePath());
+        log.info("Calling Ollama/{} for: {}", model, image.getStoragePath());
 
         byte[] imageBytes = storageService.load(image.getStoragePath());
         String base64 = Base64.getEncoder().encodeToString(imageBytes);
 
         Map<String, Object> requestBody = Map.of(
-                "model", "llava",
+                "model", model,
                 "prompt", PROMPT,
                 "images", List.of(base64),
-                "stream", false
+                "stream", false,
+                "options", OPTIONS
         );
 
         Map<?, ?> response;
@@ -63,16 +74,24 @@ public class OllamaVisionService implements ImageAnalyzerService {
         String rawResponse = (String) response.get("response");
         log.info("Ollama returned: {}", rawResponse);
 
-        List<Label> labels = Arrays.stream(rawResponse.split(","))
-                .map(String::trim)
-                .filter(s -> !s.isBlank())
-                .map(name -> new Label(capitalize(name), null))
-                .collect(Collectors.toList());
-
-        return new DetectionResult(image, labels);
+        return new DetectionResult(image, parseLabels(rawResponse));
     }
 
-    private String capitalize(String s) {
+    /** Splits the answer into at most {@value #MAX_LABELS} labels, each listed once. */
+    static List<Label> parseLabels(String response) {
+        return Arrays.stream(response.split("[,\\n]"))
+                .map(s -> s.strip().replaceAll("\\.+$", ""))
+                .filter(s -> !s.isBlank() && s.length() <= 60)
+                // "No people" would make the photo match a search for "people".
+                .filter(s -> !s.toLowerCase().startsWith("no "))
+                .map(OllamaVisionService::capitalize)
+                .distinct()
+                .limit(MAX_LABELS)
+                .map(name -> new Label(name, null))
+                .collect(Collectors.toList());
+    }
+
+    private static String capitalize(String s) {
         if (s.isEmpty()) return s;
         return Character.toUpperCase(s.charAt(0)) + s.substring(1).toLowerCase();
     }
