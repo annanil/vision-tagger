@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import ShareControl from "./ShareControl";
 
 function ResultCard({ result }) {
   const [imageUrl, setImageUrl] = useState(null);
@@ -36,7 +35,6 @@ function ResultCard({ result }) {
             </li>
           ))}
         </ul>
-        {result.imageId && <ShareControl imageId={result.imageId} />}
       </div>
     </article>
   );

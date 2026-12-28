@@ -138,7 +138,7 @@ button:disabled {
   min-width: 140px;
 }
 
-/* Sign-in and shared-image pages */
+/* Sign-in page */
 
 .narrow {
   max-width: 380px;
@@ -172,17 +172,6 @@ button:disabled {
   background: var(--surface);
   border-color: var(--border);
   color: var(--text);
-}
-
-.shared {
-  max-width: 640px;
-}
-
-.shared img {
-  display: block;
-  width: 100%;
-  border-radius: 8px;
-  margin-bottom: 12px;
 }
 
 /* Upload */
@@ -289,15 +278,6 @@ button:disabled {
   background: var(--accent-soft);
   color: #1f3f8f;
   font-size: 13px;
-}
-
-.share {
-  align-self: stretch;
-}
-
-/* Cards are narrow: give the access code its own line. */
-.share form .grow {
-  flex-basis: 100%;
 }
 
 .empty {

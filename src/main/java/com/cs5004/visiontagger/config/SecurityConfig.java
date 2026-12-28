@@ -34,7 +34,6 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/", "/index.html", "/static/**",
                         "/favicon.ico", "/logo*.png", "/manifest.json", "/robots.txt").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
-                .requestMatchers("/api/share/**").permitAll()
                 // Checked by signature in ImageController, because <img> sends no token.
                 .requestMatchers(HttpMethod.GET, "/api/images/file/**").permitAll()
                 .anyRequest().authenticated()
