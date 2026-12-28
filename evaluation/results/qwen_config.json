@@ -1,0 +1,12 @@
+{
+ "model": "qwen3-vl:4b-instruct",
+ "digest": "84f7ed8042fa",
+ "ollama": "0.33.3",
+ "prompt": "List all objects, scenes, people, and activities visible in this image. Respond with only a comma-separated list of short phrases, nothing else.",
+ "options": {
+  "num_predict": 256,
+  "temperature": 0.2,
+  "repeat_penalty": 1.1
+ },
+ "timeout_seconds": 300
+}

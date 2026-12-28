@@ -1,0 +1,19 @@
+{
+  "seed": 20261227,
+  "images": 150,
+  "min_positives": 10,
+  "min_area_fraction": 0.02,
+  "object_queries": ["person", "dog", "cat", "horse", "bird", "car", "bus", "train", "airplane", "bicycle",
+                     "motorcycle", "boat", "bench", "chair", "bed", "pizza", "laptop", "umbrella"],
+  "absent_queries": ["giraffe", "elephant", "zebra"],
+  "scene_queries": {
+    "beach": "Sand or pebbles at the edge of a sea or lake is clearly visible.",
+    "snow": "Snow is visible on the ground or objects, or falling.",
+    "night": "Taken after dark: a dark sky, or a scene lit mainly by artificial light.",
+    "street": "A road in a town or city, seen with its surroundings.",
+    "kitchen": "A room or area where food is cooked: stove, oven, sink or counters.",
+    "mountain": "A mountain or high rocky hill is clearly visible.",
+    "forest": "Many trees growing together fill a large part of the picture.",
+    "water": "A sea, lake, river or pool is clearly visible."
+  }
+}

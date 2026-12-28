@@ -1,0 +1,2886 @@
+{
+ "causes_explained": {
+  "failed": "the upload failed",
+  "other_word": "a listed synonym was saved, but the query word did not match it",
+  "dropped": "the answer mentioned it, but the app's label limits dropped it",
+  "not_said": "neither the query word nor a listed synonym appears in the answer"
+ },
+ "overlap": {
+  "only_rekognition": 84,
+  "both": 145,
+  "only_qwen": 43,
+  "neither": 23
+ },
+ "causes": {
+  "qwen": {
+   "failed": 22,
+   "other_word": 48,
+   "dropped": 13,
+   "not_said": 24
+  },
+  "rekognition": {
+   "failed": 0,
+   "other_word": 3,
+   "dropped": 0,
+   "not_said": 63
+  }
+ },
+ "misses": [
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000008211.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Two workers",
+    "Mop",
+    "Scooter",
+    "Signboard",
+    "Street",
+    "Sidewalk",
+    "Blue mascot poster",
+    "Metal trash can",
+    "Plastic bag",
+    "Red bin"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000044590.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Motorcycles",
+    "Road",
+    "Beach",
+    "Cloudy sky",
+    "Group of bikers",
+    "Parked motorcycles",
+    "People standing",
+    "Helmets",
+    "Jackets",
+    "Red truck"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000045070.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Child",
+    "Horse",
+    "Saddle",
+    "Helmet",
+    "Plaid shirt",
+    "Jeans",
+    "Boot",
+    "Trees",
+    "Grass",
+    "Riding"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000047828.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Night scene",
+    "Bridge",
+    "River",
+    "Lights",
+    "Boat",
+    "Pedestrians",
+    "Walking",
+    "Reflection",
+    "Cityscape",
+    "Streetlights"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000049060.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Steam locomotive",
+    "Passenger train",
+    "Platform",
+    "Station",
+    "Smoke",
+    "Buildings",
+    "Trees",
+    "Sign",
+    "People",
+    "Standing"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000054164.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Surfboard",
+    "Ocean wave",
+    "Surfer",
+    "Wetsuit",
+    "Surfing",
+    "Water splashes",
+    "Young man",
+    "Bare feet",
+    "Motion",
+    "Dynamic action"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000071711.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Airplane",
+    "Airplane engine",
+    "Museum",
+    "Visitors",
+    "Flags",
+    "Banners",
+    "Propellers",
+    "Displays",
+    "Exhibits",
+    "Military aircraft"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000074256.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Train station",
+    "Three women",
+    "One man",
+    "Holding phones",
+    "Wearing scarves",
+    "Carrying bags",
+    "Standing near train",
+    "Smiling",
+    "Looking at phone",
+    "Using mobile"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "person",
+   "file": "000000074733.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Glass",
+    "Beer",
+    "Lager",
+    "Cup",
+    "Table",
+    "Dining Table",
+    "Pizza",
+    "Meal",
+    "Chair",
+    "Brunch"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000089697.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Bench",
+    "Couple",
+    "Sitting",
+    "Holding hands",
+    "Park",
+    "Trees",
+    "Grass",
+    "Sepia tone",
+    "Romantic moment",
+    "Outdoor setting"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000091500.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Two men playing video game",
+    "Kitchenette background",
+    "Folding chairs",
+    "Table with drinks and pizza box",
+    "Wooden cabinets",
+    "Sink",
+    "Paper towels",
+    "Remote controls",
+    "Glasses",
+    "Hoodie"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000098716.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Man",
+    "Bench",
+    "Water",
+    "Beach",
+    "Cap",
+    "Shoes",
+    "Concrete wall",
+    "Walking",
+    "Sitting",
+    "Relaxing"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000167486.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Bicycle",
+    "Blender",
+    "Stage",
+    "Performer",
+    "Audience",
+    "Music",
+    "Dance",
+    "Rock",
+    "Bike",
+    "Concert"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000169076.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Dog",
+    "Television",
+    "Dresser",
+    "People",
+    "Watching tv",
+    "Indoor scene",
+    "Furniture",
+    "Pet",
+    "Living room",
+    "Vintage style"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000177015.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Man",
+    "Cat",
+    "Laptop",
+    "Couch",
+    "Typing",
+    "Bearded",
+    "Indoor",
+    "Home",
+    "Sitting",
+    "Resting"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000182021.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Baseball field",
+    "Batter",
+    "Catcher",
+    "Bat",
+    "Helmet",
+    "Uniform",
+    "Grass",
+    "Dirt",
+    "Baseball game",
+    "Swinging"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000185472.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Train",
+    "Platform",
+    "Tracks",
+    "Trees",
+    "Fence",
+    "Bicycle",
+    "Man",
+    "Woman",
+    "Children",
+    "Station"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000200421.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Boy",
+    "Birthday hat",
+    "Tennis racket",
+    "Bedroom",
+    "Bed",
+    "Striped blanket",
+    "Framed pictures",
+    "Electrical outlet",
+    "Zipped jacket",
+    "Smiling face"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000201426.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Two boys",
+    "Pizza slice",
+    "Pepsi cups",
+    "Red table",
+    "Plaid shirt",
+    "White t-shirt",
+    "Chewing",
+    "Looking away",
+    "Boombox",
+    "Birthday cake"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000202339.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Man",
+    "Bus",
+    "Suitcase",
+    "Bag",
+    "Suit",
+    "Walking",
+    "Holding",
+    "Sign",
+    "Wet pavement",
+    "Airport terminal"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000206838.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Two women",
+    "Two horses",
+    "Beach",
+    "Water",
+    "Bikini",
+    "Sunglasses",
+    "Smiling",
+    "Riding",
+    "Shallow",
+    "Green water"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000207844.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000210032.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Birds",
+    "Plate",
+    "Sandwich",
+    "Sauce",
+    "Fork",
+    "Knife",
+    "Water",
+    "Bench",
+    "Woman",
+    "Man"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000226408.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Child",
+    "Adult",
+    "Black and white photo",
+    "Playing",
+    "Lying down",
+    "Stuffed animal",
+    "Blanket",
+    "Pillow",
+    "Smiling",
+    "Motion blur"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000230993.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Two women walking in rain",
+    "Holding umbrellas",
+    "Red plaid umbrella",
+    "Beige umbrella",
+    "Carrying handbags",
+    "Wet pavement",
+    "Street manhole cover",
+    "Patterned sidewalk",
+    "Rainy weather",
+    "Urban setting"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000235241.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Woman throwing frisbee",
+    "Man watching",
+    "Beach scene",
+    "Sunny day",
+    "Group of people",
+    "Blue umbrella",
+    "Green shirt",
+    "Pink shirt",
+    "Outdoor activity",
+    "Frisbee game"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000242724.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Two women riding horses in shallow water",
+    "Mountains in background",
+    "Cloudy sky",
+    "Beach nearby",
+    "Smiling riders",
+    "Bikini-clad",
+    "Horseback riding",
+    "Calm sea",
+    "Greenish water",
+    "White horse"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000258883.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Hand",
+    "Watch",
+    "Grilled bread",
+    "Cheese",
+    "Zucchini",
+    "Tomatoes",
+    "Onions",
+    "Cutting board",
+    "Grill",
+    "Food preparation"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000267537.jpg",
+   "cause": "other_word",
+   "labels": [
+    "People",
+    "Women",
+    "Umbrellas",
+    "Stairs",
+    "Smiling",
+    "Seated",
+    "Rain",
+    "Spectators",
+    "Vintage clothing",
+    "University of iowa"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000270883.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Woman",
+    "Bed",
+    "Blindfold",
+    "Corset",
+    "Garter belt",
+    "Pillow",
+    "Nightstand",
+    "Candle",
+    "Clock",
+    "Headboard"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000279278.jpg",
+   "cause": "other_word",
+   "labels": [
+    "People",
+    "Skateboard",
+    "Dog",
+    "Bicycles",
+    "Pedestrians",
+    "Street",
+    "Casual wear",
+    "Sandals",
+    "Sneakers",
+    "Handbag"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000292024.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Pizza",
+    "Woman",
+    "Glasses",
+    "Smiling",
+    "Eating",
+    "Fork",
+    "Plate",
+    "Restaurant",
+    "Food",
+    "Slice"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000312421.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Black suitcase",
+    "Stickers",
+    "Umbrella",
+    "Motorcycle",
+    "People",
+    "Walking",
+    "Sitting",
+    "Standing",
+    "Market scene",
+    "Wooden table"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000333745.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Woman",
+    "Umbrella",
+    "Bus",
+    "Advertisement",
+    "Rain",
+    "Street",
+    "Walking",
+    "Malaysia",
+    "Smiling man",
+    "Wet pavement"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000351530.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Wooden benches",
+    "Bicycles",
+    "Trees",
+    "People sitting",
+    "Women wearing sunglasses",
+    "Sandals",
+    "Casual clothing",
+    "Sunny day",
+    "Park setting",
+    "Outdoor seating area"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000357459.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Dog",
+    "Frisbee",
+    "Grass",
+    "Hand",
+    "Jumping",
+    "Playing",
+    "Outdoors",
+    "Green",
+    "Pink glove",
+    "Dog catching frisbee"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000361238.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Pizza",
+    "Woman",
+    "Glasses",
+    "Smiling",
+    "Eating",
+    "Pizza slice",
+    "Metal tray",
+    "Red cup",
+    "Salt shaker",
+    "Pepper shaker"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000361730.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Kites",
+    "Sky",
+    "Grass",
+    "Benches",
+    "People",
+    "Flying",
+    "Watching",
+    "Running",
+    "Sitting",
+    "Standing"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000363875.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000369541.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Dog",
+    "Frisbee",
+    "Blue jacket",
+    "Grass",
+    "People",
+    "Stroller",
+    "Flags",
+    "Jumping",
+    "Catching",
+    "Outdoor event"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000371749.jpg",
+   "cause": "other_word",
+   "labels": [
+    "People",
+    "Gaming",
+    "Couch",
+    "Picture frame",
+    "Dog",
+    "Controllers",
+    "Smiling",
+    "Playing",
+    "Indoor",
+    "Living room"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000376307.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Market stall",
+    "Colorful textiles",
+    "Fruit display",
+    "Bananas",
+    "Papayas",
+    "Pineapple",
+    "Cucumber",
+    "Apples",
+    "Carrots",
+    "Blender"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000383842.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Woman holding wii remote",
+    "Man in suit watching",
+    "Yellow handbag on table",
+    "Laptop on desk",
+    "Group of men observing",
+    "Indoor lab setting",
+    "White jacket",
+    "Black pants",
+    "Tie",
+    "Glasses"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000384670.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Tennis court",
+    "Two players",
+    "One bending",
+    "One standing",
+    "Holding racket",
+    "Wearing headband",
+    "Wearing wristbands",
+    "Wearing shorts",
+    "Wearing shirts",
+    "Tennis shoes"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000391375.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Woman",
+    "Bench",
+    "Stone archway",
+    "Black coat",
+    "Patterned tights",
+    "White sneakers",
+    "Sitting",
+    "Outdoors",
+    "Dark setting",
+    "Stone wall"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000423506.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Two men smiling",
+    "Green shirt",
+    "Striped tie",
+    "Gray vest",
+    "Purple shirt",
+    "Lanyard",
+    "Indoor setting",
+    "Arm around shoulder",
+    "Glasses partially visible",
+    "Floral wallpaper"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000424162.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000427655.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Horse",
+    "Carriage",
+    "Woman",
+    "Rider",
+    "Red wagon",
+    "City street",
+    "Trees",
+    "Buses",
+    "Pedestrians",
+    "Horse-drawn cart"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000431876.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Horses",
+    "Police officers",
+    "Autumn leaves",
+    "Streetlights",
+    "Traffic signal",
+    "Tram tracks",
+    "Wet pavement",
+    "Trees",
+    "Buildings",
+    "Pedestrians"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000454798.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Horse",
+    "Rider",
+    "Cowboy hat",
+    "Saddle",
+    "Wooden ramp",
+    "Sand arena",
+    "Fence",
+    "Trees",
+    "Trailer",
+    "Van"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000455301.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Bed",
+    "Book",
+    "Baby",
+    "Woman",
+    "Reading",
+    "Pajamas",
+    "Butterflies",
+    "Blanket",
+    "Pillow",
+    "Canopy"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000472623.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Black and white photo",
+    "Rocky cliff",
+    "Ocean",
+    "Two people standing",
+    "Mountain biker",
+    "Helmet",
+    "Bicycle",
+    "Riding",
+    "Balancing",
+    "Coast"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000481582.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000492282.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Horses",
+    "Riders",
+    "Trees",
+    "Paved path",
+    "Cowboy hat",
+    "Gloves",
+    "Saddle",
+    "Reins",
+    "Smiling faces",
+    "Riding activity"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000495146.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Train",
+    "Boats",
+    "Cars",
+    "People",
+    "Walking",
+    "Standing",
+    "Cloudy sky",
+    "Harbor",
+    "Sailboats",
+    "Children"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000537506.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Umbrella",
+    "Car",
+    "Apples",
+    "Plate",
+    "Hands",
+    "Wedding dress",
+    "Rain",
+    "Street",
+    "People",
+    "Ceremony"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000538364.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Night street",
+    "Police officer on motorcycle",
+    "Pedestrians crossing",
+    "Parked cars",
+    "Traffic signs",
+    "Illuminated buildings",
+    "Bench",
+    "Reflective surfaces",
+    "Motion blur",
+    "Urban environment"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000546976.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Man",
+    "Motorcycle",
+    "Red hoodie",
+    "Tongue out",
+    "Kitchen",
+    "Blue walls",
+    "Wooden cabinets",
+    "Mirror",
+    "Handlebars",
+    "Windshield"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000547854.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Child",
+    "Pizza slice",
+    "Peace sign",
+    "Red polka dot dress",
+    "Table",
+    "Foil",
+    "Price tag",
+    "Flower arrangement",
+    "Chair",
+    "Hand gesture"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000549930.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Man",
+    "Woman",
+    "Umbrella",
+    "Beach",
+    "Wet pavement",
+    "Walking",
+    "Sign",
+    "Trees",
+    "Umbrellas",
+    "Shorts"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "person",
+   "file": "000000574315.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "dog",
+   "file": "000000169076.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Computer Hardware",
+    "Electronics",
+    "Hardware",
+    "Monitor",
+    "Screen",
+    "TV",
+    "Adult",
+    "Male",
+    "Man",
+    "Person"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "dog",
+   "file": "000000424162.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "cat",
+   "file": "000000169076.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Dog",
+    "Television",
+    "Dresser",
+    "People",
+    "Watching tv",
+    "Indoor scene",
+    "Furniture",
+    "Pet",
+    "Living room",
+    "Vintage style"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "cat",
+   "file": "000000169076.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Computer Hardware",
+    "Electronics",
+    "Hardware",
+    "Monitor",
+    "Screen",
+    "TV",
+    "Adult",
+    "Male",
+    "Man",
+    "Person"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "cat",
+   "file": "000000574315.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "horse",
+   "file": "000000045070.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Clothing",
+    "Hat",
+    "Person",
+    "Saddle",
+    "Jeans",
+    "Pants",
+    "Cap",
+    "Face",
+    "Head"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "horse",
+   "file": "000000481582.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "bird",
+   "file": "000000031322.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Swans",
+    "Ducks",
+    "Boats",
+    "Harbor",
+    "Water",
+    "Dock",
+    "Moored vessels",
+    "Swan swimming",
+    "Duck floating",
+    "People standing on pier"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "car",
+   "file": "000000424162.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "bus",
+   "file": "000000074256.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Train station",
+    "Three women",
+    "One man",
+    "Holding phones",
+    "Wearing scarves",
+    "Carrying bags",
+    "Standing near train",
+    "Smiling",
+    "Looking at phone",
+    "Using mobile"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "bus",
+   "file": "000000363875.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "bus",
+   "file": "000000363875.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Helmet",
+    "Person",
+    "Motorcycle",
+    "Vehicle",
+    "Motor Scooter",
+    "Hardhat",
+    "Moped",
+    "Box",
+    "Scooter",
+    "Carton"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "train",
+   "file": "000000074256.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Female",
+    "Person",
+    "Woman",
+    "Bus Stop",
+    "Mobile Phone",
+    "Coat",
+    "Terminal",
+    "Male",
+    "Man"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "airplane",
+   "file": "000000272136.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "airplane",
+   "file": "000000513580.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Red biplane",
+    "Motorcycle",
+    "Rider",
+    "Trees",
+    "Runway",
+    "Sky",
+    "Flying",
+    "Stunt",
+    "Motion blur",
+    "N6035s"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "bicycle",
+   "file": "000000135670.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "bicycle",
+   "file": "000000424162.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "motorcycle",
+   "file": "000000008211.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Two workers",
+    "Mop",
+    "Scooter",
+    "Signboard",
+    "Street",
+    "Sidewalk",
+    "Blue mascot poster",
+    "Metal trash can",
+    "Plastic bag",
+    "Red bin"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "motorcycle",
+   "file": "000000363875.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "motorcycle",
+   "file": "000000441586.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bicycle",
+    "Man",
+    "Hat",
+    "Shorts",
+    "Stop sign",
+    "One way sign",
+    "Desert",
+    "Sand",
+    "Bicycle wheel",
+    "Person riding bike"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "boat",
+   "file": "000000111086.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Cruise ship",
+    "Cars",
+    "Parking lot",
+    "People",
+    "Loading",
+    "Shipping",
+    "Dock",
+    "Blue and white ship",
+    "Open car doors",
+    "Orange crane"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "boat",
+   "file": "000000111086.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Car",
+    "Transportation",
+    "Vehicle",
+    "Person",
+    "Adult",
+    "Female",
+    "Woman",
+    "Outdoors",
+    "Aircraft",
+    "Airplane"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "boat",
+   "file": "000000445722.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Baseball Cap",
+    "Cap",
+    "Person",
+    "Bag",
+    "Lifejacket",
+    "People",
+    "Backpack",
+    "Adult",
+    "Female",
+    "Woman"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "bench",
+   "file": "000000267537.jpg",
+   "cause": "not_said",
+   "labels": [
+    "People",
+    "Women",
+    "Umbrellas",
+    "Stairs",
+    "Smiling",
+    "Seated",
+    "Rain",
+    "Spectators",
+    "Vintage clothing",
+    "University of iowa"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "bench",
+   "file": "000000267537.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Clothing",
+    "Coat",
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Hat",
+    "Female",
+    "Woman",
+    "People"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "bench",
+   "file": "000000364636.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Animal",
+    "Canine",
+    "Dog",
+    "Pet",
+    "Accessories",
+    "Strap",
+    "Boxer",
+    "Bulldog",
+    "Book",
+    "Hound"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "bench",
+   "file": "000000511076.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Water",
+    "Waterfront",
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Handbag",
+    "Bird",
+    "Car",
+    "Coat"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "chair",
+   "file": "000000074733.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Pizza",
+    "Beer",
+    "Glasses",
+    "Table",
+    "Menu",
+    "Person",
+    "Drinking",
+    "Tasting",
+    "Food",
+    "Beverage"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "chair",
+   "file": "000000082807.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Cream",
+    "Icing",
+    "Wood",
+    "Dog",
+    "Puppy",
+    "Table",
+    "Dining Table",
+    "Plywood",
+    "Hardwood",
+    "Ice Cream"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "chair",
+   "file": "000000207844.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "chair",
+   "file": "000000210032.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Birds",
+    "Plate",
+    "Sandwich",
+    "Sauce",
+    "Fork",
+    "Knife",
+    "Water",
+    "Bench",
+    "Woman",
+    "Man"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "chair",
+   "file": "000000210032.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Bird",
+    "Food",
+    "Lunch",
+    "Meal",
+    "Sandwich",
+    "Cutlery",
+    "Fork",
+    "Cup",
+    "Burger"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "chair",
+   "file": "000000333745.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Woman",
+    "Umbrella",
+    "Bus",
+    "Advertisement",
+    "Rain",
+    "Street",
+    "Walking",
+    "Malaysia",
+    "Smiling man",
+    "Wet pavement"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "chair",
+   "file": "000000351530.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Wooden benches",
+    "Bicycles",
+    "Trees",
+    "People sitting",
+    "Women wearing sunglasses",
+    "Sandals",
+    "Casual clothing",
+    "Sunny day",
+    "Park setting",
+    "Outdoor seating area"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "chair",
+   "file": "000000434479.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Pizza",
+    "Figurines",
+    "Table",
+    "Plate",
+    "Food",
+    "Eating",
+    "Anime characters",
+    "Toy",
+    "Slice",
+    "Sauce"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "chair",
+   "file": "000000434479.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Food",
+    "Meal",
+    "Blade",
+    "Knife",
+    "Weapon",
+    "Dish",
+    "Bread",
+    "Person"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "bed",
+   "file": "000000065074.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "bed",
+   "file": "000000226408.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Child",
+    "Adult",
+    "Black and white photo",
+    "Playing",
+    "Lying down",
+    "Stuffed animal",
+    "Blanket",
+    "Pillow",
+    "Smiling",
+    "Motion blur"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "bed",
+   "file": "000000226408.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Couch",
+    "Finger",
+    "Hand",
+    "Person",
+    "Face",
+    "Head",
+    "Photography",
+    "Portrait",
+    "Cushion",
+    "Baby"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "pizza",
+   "file": "000000108253.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Beer",
+    "Cup",
+    "Dining Table",
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Bottle",
+    "Fork",
+    "Knife"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "pizza",
+   "file": "000000258883.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Hand",
+    "Watch",
+    "Grilled bread",
+    "Cheese",
+    "Zucchini",
+    "Tomatoes",
+    "Onions",
+    "Cutting board",
+    "Grill",
+    "Food preparation"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "pizza",
+   "file": "000000434479.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Food",
+    "Meal",
+    "Blade",
+    "Knife",
+    "Weapon",
+    "Dish",
+    "Bread",
+    "Person"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "laptop",
+   "file": "000000371677.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Computer monitors",
+    "Keyboard",
+    "Mouse",
+    "Mug",
+    "Water bottle",
+    "Stuffed animal",
+    "Desk",
+    "Boxes",
+    "Cables",
+    "Whiteboard"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "laptop",
+   "file": "000000371677.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Furniture",
+    "Table",
+    "Desk",
+    "Computer Hardware",
+    "Electronics",
+    "Hardware",
+    "Screen",
+    "Monitor",
+    "Computer",
+    "Computer Keyboard"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "laptop",
+   "file": "000000574315.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000032861.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Clothing",
+    "Coat",
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Shelter",
+    "Monitor",
+    "Canopy",
+    "Indoors"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "umbrella",
+   "file": "000000207844.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000207844.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Beach",
+    "Sea",
+    "Water",
+    "Summer",
+    "Person",
+    "Chair",
+    "Adult",
+    "Female",
+    "Woman",
+    "Cup"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000235241.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Toy",
+    "Frisbee"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000267537.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Clothing",
+    "Coat",
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Hat",
+    "Female",
+    "Woman",
+    "People"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000289938.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Urban",
+    "City",
+    "Road",
+    "Street",
+    "Car",
+    "Transportation",
+    "Vehicle",
+    "Person",
+    "Metropolis"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000312421.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Sticker",
+    "Accessories",
+    "Bag",
+    "Handbag",
+    "Motorcycle",
+    "Vehicle",
+    "Box",
+    "Monitor",
+    "Screen"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000333745.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Female",
+    "Person",
+    "Woman",
+    "Skirt",
+    "License Plate",
+    "Vehicle",
+    "Bus",
+    "Handbag",
+    "Chair"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "umbrella",
+   "file": "000000537506.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Boy",
+    "Child",
+    "Male",
+    "Person",
+    "Handbag",
+    "Tarmac",
+    "Apple",
+    "Fruit",
+    "Car",
+    "Shoe"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "night",
+   "file": "000000047828.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Water",
+    "Waterfront",
+    "Arch",
+    "Metropolis",
+    "Urban",
+    "Person",
+    "Pier",
+    "Canal",
+    "Scenery",
+    "Boat"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "night",
+   "file": "000000108253.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Pizza",
+    "Beer",
+    "Plates",
+    "Person",
+    "Eating",
+    "Drinking",
+    "Table",
+    "Condiments",
+    "Glass",
+    "Food"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "night",
+   "file": "000000108253.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Beer",
+    "Cup",
+    "Dining Table",
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Bottle",
+    "Fork",
+    "Knife"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "night",
+   "file": "000000167486.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bicycle",
+    "Blender",
+    "Stage",
+    "Performer",
+    "Audience",
+    "Music",
+    "Dance",
+    "Rock",
+    "Bike",
+    "Concert"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "night",
+   "file": "000000167486.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Bicycle",
+    "Urban",
+    "Device",
+    "Electrical Device",
+    "Mixer",
+    "Dog"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "night",
+   "file": "000000289938.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Hot dog cart",
+    "Umbrella",
+    "Neon sign",
+    "City street",
+    "Tall buildings",
+    "Pedestrians",
+    "Parked cars",
+    "Theater entrance",
+    "Glowing lights",
+    "Traffic"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "night",
+   "file": "000000289938.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Urban",
+    "City",
+    "Road",
+    "Street",
+    "Car",
+    "Transportation",
+    "Vehicle",
+    "Person",
+    "Metropolis"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "night",
+   "file": "000000431896.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Train",
+    "Platform",
+    "Tracks",
+    "Headlights",
+    "Overhead wires",
+    "Station",
+    "Dusk",
+    "Lamp",
+    "Warning sign",
+    "Train station"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "night",
+   "file": "000000431896.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Railway",
+    "Train",
+    "Transportation",
+    "Vehicle"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "night",
+   "file": "000000538364.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bench",
+    "Person",
+    "Motorcycle",
+    "Hardhat",
+    "Helmet",
+    "Car",
+    "Handbag",
+    "Road",
+    "Urban",
+    "City"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000008211.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Motorcycle",
+    "Vehicle",
+    "Motor Scooter",
+    "License Plate",
+    "Handbag",
+    "Hardhat",
+    "Moped",
+    "Chair",
+    "Scooter"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000026204.jpg",
+   "cause": "other_word",
+   "labels": [
+    "License Plate",
+    "Car",
+    "City",
+    "Metropolis",
+    "Urban",
+    "Truck",
+    "Person",
+    "Road",
+    "Bus",
+    "Neighborhood"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000047828.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Water",
+    "Waterfront",
+    "Arch",
+    "Metropolis",
+    "Urban",
+    "Person",
+    "Pier",
+    "Canal",
+    "Scenery",
+    "Boat"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000098392.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Architecture",
+    "Building",
+    "Clock Tower",
+    "Tower",
+    "Car",
+    "Transportation",
+    "Vehicle",
+    "Person",
+    "Bus"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "street",
+   "file": "000000106048.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Bus",
+    "Parking lot",
+    "Building",
+    "Trees",
+    "Bushes",
+    "Windshield wipers",
+    "Headlights",
+    "Side mirrors",
+    "License plate",
+    "Driver"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000106048.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bus",
+    "Transportation",
+    "Vehicle"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000147223.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bus",
+    "Transportation",
+    "Vehicle",
+    "Car",
+    "Person"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "street",
+   "file": "000000167486.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bicycle",
+    "Blender",
+    "Stage",
+    "Performer",
+    "Audience",
+    "Music",
+    "Dance",
+    "Rock",
+    "Bike",
+    "Concert"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000167486.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Bicycle",
+    "Urban",
+    "Device",
+    "Electrical Device",
+    "Mixer",
+    "Dog"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "street",
+   "file": "000000202339.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Man",
+    "Bus",
+    "Suitcase",
+    "Bag",
+    "Suit",
+    "Walking",
+    "Holding",
+    "Sign",
+    "Wet pavement",
+    "Airport terminal"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000202339.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Bus",
+    "Vehicle",
+    "Tie",
+    "Handbag",
+    "Car",
+    "Suit"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000265816.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Male",
+    "Man",
+    "Person",
+    "Plant",
+    "Horse",
+    "Mammal",
+    "Vehicle",
+    "Carriage",
+    "Wagon"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000279278.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Shorts",
+    "Person",
+    "Adult",
+    "Male",
+    "Man",
+    "Dog",
+    "Handbag",
+    "Bicycle",
+    "Vehicle",
+    "Skateboard"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000333745.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Adult",
+    "Female",
+    "Person",
+    "Woman",
+    "Skirt",
+    "License Plate",
+    "Vehicle",
+    "Bus",
+    "Handbag",
+    "Chair"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "street",
+   "file": "000000363875.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000363875.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Helmet",
+    "Person",
+    "Motorcycle",
+    "Vehicle",
+    "Motor Scooter",
+    "Hardhat",
+    "Moped",
+    "Box",
+    "Scooter",
+    "Carton"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "street",
+   "file": "000000369751.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Parking meters",
+    "Stop sign",
+    "Yellow pedestrian warning sign",
+    "Cars",
+    "Trees",
+    "Grass",
+    "Fallen leaves",
+    "Traffic cone",
+    "Road",
+    "Sidewalk"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000369751.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Car",
+    "Transportation",
+    "Vehicle",
+    "Road Sign",
+    "Sign",
+    "Symbol",
+    "Parking Lot",
+    "Parking Meter"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "street",
+   "file": "000000424162.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000427655.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Carriage",
+    "Vehicle",
+    "Car",
+    "Wagon",
+    "Bus",
+    "Horse",
+    "Mammal",
+    "Handbag",
+    "Horse Cart"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000431876.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Animal",
+    "Equestrian",
+    "Horse",
+    "Mammal",
+    "Person",
+    "People",
+    "Traffic Light",
+    "Adult",
+    "Male",
+    "Man"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000537506.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Boy",
+    "Child",
+    "Male",
+    "Person",
+    "Handbag",
+    "Tarmac",
+    "Apple",
+    "Fruit",
+    "Car",
+    "Shoe"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "street",
+   "file": "000000538364.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Bench",
+    "Person",
+    "Motorcycle",
+    "Hardhat",
+    "Helmet",
+    "Car",
+    "Handbag",
+    "Road",
+    "Urban",
+    "City"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000050006.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Cruiser",
+    "Vehicle",
+    "Boat",
+    "Water",
+    "Waterfront",
+    "Outdoors",
+    "Watercraft",
+    "Nature",
+    "Car",
+    "Person"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "mountain",
+   "file": "000000206838.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Two women",
+    "Two horses",
+    "Beach",
+    "Water",
+    "Bikini",
+    "Sunglasses",
+    "Smiling",
+    "Riding",
+    "Shallow",
+    "Green water"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000206838.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Adult",
+    "Female",
+    "Woman",
+    "Animal",
+    "Equestrian",
+    "Horse",
+    "Mammal",
+    "Horseback Riding",
+    "Leisure Activities"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "mountain",
+   "file": "000000207844.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000207844.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Beach",
+    "Sea",
+    "Water",
+    "Summer",
+    "Person",
+    "Chair",
+    "Adult",
+    "Female",
+    "Woman",
+    "Cup"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000208208.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Slope",
+    "Outdoors",
+    "Aircraft",
+    "Airplane",
+    "Transportation",
+    "Vehicle",
+    "Nature",
+    "Scenery"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000242724.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Adult",
+    "Female",
+    "Woman",
+    "Animal",
+    "Horse",
+    "Mammal",
+    "Equestrian",
+    "Horseback Riding",
+    "Leisure Activities"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000372203.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bench",
+    "Furniture",
+    "Fire Hydrant",
+    "Hydrant",
+    "Park Bench"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000451090.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Boat",
+    "Sailboat",
+    "Vehicle",
+    "Watercraft",
+    "Dinghy",
+    "Outdoors",
+    "Sea",
+    "Water",
+    "Land",
+    "Yacht"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "mountain",
+   "file": "000000500049.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Airport",
+    "Aircraft",
+    "Airliner",
+    "Airplane",
+    "Transportation",
+    "Vehicle",
+    "Airfield"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "water",
+   "file": "000000047828.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Night scene",
+    "Bridge",
+    "River",
+    "Lights",
+    "Boat",
+    "Pedestrians",
+    "Walking",
+    "Reflection",
+    "Cityscape",
+    "Streetlights"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000098716.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Bench",
+    "Furniture",
+    "Footwear",
+    "Shoe",
+    "Person",
+    "Hat",
+    "Adult",
+    "Male",
+    "Man",
+    "Sitting"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000151516.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Animal",
+    "Bird",
+    "Flying",
+    "Beak",
+    "Eagle",
+    "Kite Bird"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000206838.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Adult",
+    "Female",
+    "Woman",
+    "Animal",
+    "Equestrian",
+    "Horse",
+    "Mammal",
+    "Horseback Riding",
+    "Leisure Activities"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "water",
+   "file": "000000207844.jpg",
+   "cause": "failed",
+   "labels": []
+  },
+  {
+   "model": "qwen",
+   "query": "water",
+   "file": "000000209972.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Sailboat",
+    "Beach",
+    "Ocean",
+    "Waves",
+    "Sky",
+    "Sand",
+    "Boat",
+    "Mast",
+    "Sail",
+    "Calm sea"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000210032.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Bird",
+    "Food",
+    "Lunch",
+    "Meal",
+    "Sandwich",
+    "Cutlery",
+    "Fork",
+    "Cup",
+    "Burger"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000242724.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Person",
+    "Adult",
+    "Female",
+    "Woman",
+    "Animal",
+    "Horse",
+    "Mammal",
+    "Equestrian",
+    "Horseback Riding",
+    "Leisure Activities"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "water",
+   "file": "000000361730.jpg",
+   "cause": "dropped",
+   "labels": [
+    "Kites",
+    "Sky",
+    "Grass",
+    "Benches",
+    "People",
+    "Flying",
+    "Watching",
+    "Running",
+    "Sitting",
+    "Standing"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000361730.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Grass",
+    "Plant",
+    "Person",
+    "Bench",
+    "Furniture",
+    "Toy",
+    "Outdoors",
+    "Animal",
+    "Bird"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000396518.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Plant",
+    "Vegetation",
+    "Person",
+    "Boat",
+    "Transportation",
+    "Vehicle",
+    "Outdoors",
+    "Jungle",
+    "Nature",
+    "Tree"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "water",
+   "file": "000000445722.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Boat",
+    "River",
+    "Trees",
+    "Man standing",
+    "Person sitting",
+    "Backpacks",
+    "Guitar case",
+    "Life jacket",
+    "Metal beams",
+    "Wooden planks"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000445722.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Baseball Cap",
+    "Cap",
+    "Person",
+    "Bag",
+    "Lifejacket",
+    "People",
+    "Backpack",
+    "Adult",
+    "Female",
+    "Woman"
+   ]
+  },
+  {
+   "model": "qwen",
+   "query": "water",
+   "file": "000000472623.jpg",
+   "cause": "other_word",
+   "labels": [
+    "Black and white photo",
+    "Rocky cliff",
+    "Ocean",
+    "Two people standing",
+    "Mountain biker",
+    "Helmet",
+    "Bicycle",
+    "Riding",
+    "Balancing",
+    "Coast"
+   ]
+  },
+  {
+   "model": "rekognition",
+   "query": "water",
+   "file": "000000472623.jpg",
+   "cause": "not_said",
+   "labels": [
+    "Helmet",
+    "Person",
+    "Clothing",
+    "Footwear",
+    "Shoe",
+    "Bicycle",
+    "Transportation",
+    "Vehicle",
+    "Glove",
+    "Cycling"
+   ]
+  }
+ ],
+ "found_by_object_size": {
+  "2-10%": {
+   "positives": 114,
+   "qwen": 72,
+   "rekognition": 101
+  },
+  "10-30%": {
+   "positives": 90,
+   "qwen": 56,
+   "rekognition": 81
+  },
+  "over 30%": {
+   "positives": 39,
+   "qwen": 26,
+   "rekognition": 35
+  }
+ },
+ "local_named_by_object_size": {
+  "2-10%": {
+   "answered": 109,
+   "named": 98
+  },
+  "10-30%": {
+   "answered": 80,
+   "named": 73
+  },
+  "over 30%": {
+   "answered": 36,
+   "named": 35
+  }
+ }
+}
