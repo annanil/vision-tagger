@@ -36,7 +36,7 @@ docker compose up --build
 
 Then open http://localhost:8080.
 
-The first start takes a while: Docker builds the frontend and backend, then downloads the LLaVA model (about 4 GB). Later starts reuse both.
+The first start takes a while: Docker builds the frontend and backend, then downloads the Qwen3-VL model (about 3.3 GB). Later starts reuse both.
 
 A private signing secret is generated on the first start and kept in a Docker volume. To use your own, put `JWT_SECRET=...` (at least 32 characters) in a `.env` file, which is not committed.
 
@@ -53,7 +53,7 @@ psql visiontagger -c "CREATE USER visiontagger WITH PASSWORD 'visiontagger';"
 psql visiontagger -c "GRANT ALL PRIVILEGES ON DATABASE visiontagger TO visiontagger;"
 
 # 2. Pull the vision model
-ollama pull llava
+ollama pull qwen3-vl:4b-instruct
 
 # 3. Start the backend (Terminal 1)
 export JWT_SECRET=$(openssl rand -hex 32)   # keep the same value to stay logged in across restarts
@@ -76,6 +76,7 @@ Edit `src/main/resources/application.properties` or override with environment va
 | `image.analyzer` | `ollama` | `ollama` or `rekognition` |
 | `storage.backend` | `local` | `local` or `s3` |
 | `ollama.base-url` | `http://localhost:11434` | Ollama server URL |
+| `ollama.model` | `qwen3-vl:4b-instruct` | Ollama vision model. Docker Compose downloads this default |
 | `storage.local.path` | `./data/images` | Disk path for local storage |
 | `jwt.secret` | *(none, required)* | Private signing secret, at least 32 characters. Set `JWT_SECRET`; Docker Compose generates one if unset |
 | `jwt.expiry-hours` | `24` | Token lifetime |
@@ -112,7 +113,7 @@ AWS credentials are read from the standard provider chain (`~/.aws/credentials` 
 |---|---|
 | Backend | Spring Boot 4.0.3, Java 17, Maven |
 | Database | PostgreSQL 16, Spring Data JPA / Hibernate |
-| AI — local | Ollama + LLaVA (vision-language model) |
+| AI — local | Ollama + Qwen3-VL 4B (vision-language model) |
 | AI — cloud | AWS Rekognition (`DetectLabels`) |
 | Storage — local | Local disk / Docker volume |
 | Storage — cloud | AWS S3 + presigned URLs |
